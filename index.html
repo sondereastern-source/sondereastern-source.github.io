@@ -46,7 +46,7 @@ html[dir=ltr] .flip{transform:scaleX(-1)}html[dir=rtl] .tel{text-align:right}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .sess h4,html[lang=en] .intro .text,html[lang=en] .step b,html[lang=en] .rv-avg{font-family:'Cormorant Garamond',serif}
 html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clamp(20px,3.4vw,26px);line-height:1.7}
 .lang{width:auto;padding:0 12px;font-weight:700;font-size:14px}
-.acc-btn{width:auto;min-width:44px;padding:0 10px;gap:6px;display:inline-flex;align-items:center;font-weight:600;font-size:14px}.acc-lab{display:none;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (min-width:600px){.acc-lab{display:inline}}
+#accBtn{display:inline-flex!important;flex-direction:row;white-space:nowrap;width:auto!important;padding:0 12px;gap:6px;align-items:center}.acc-btn{width:auto;min-width:44px;padding:0 10px;gap:6px;display:inline-flex;align-items:center;font-weight:600;font-size:14px}.acc-lab{display:none;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (min-width:600px){.acc-lab{display:inline}}
 @media (min-width:600px){:root{--pad:32px}.sec{padding-block:72px}}
 @media (min-width:1024px){:root{--pad:48px}.sec{padding-block:88px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -91,14 +91,21 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
 .hero h1{font-size:clamp(34px,7.5vw,58px);margin-top:6px}
 .hero .lead{margin-top:12px;font-size:17px;color:var(--muted);max-width:32em}
 .hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.wall{background:var(--beige);border-radius:4px;padding:28px 16px;display:flex;justify-content:center;align-items:flex-end;gap:12px}
-.frame{background:var(--wine);padding:5px;box-shadow:0 12px 22px rgba(74,39,48,.25)}.mat{background:var(--paper);padding:9%}
+.wall{background:var(--beige);border-radius:4px;padding:26px 0 14px;overflow:hidden;container-type:inline-size;direction:ltr;touch-action:pan-y}
+.wall .stage{position:relative;height:calc(45cqw + 62px)}
+.wall .it{position:absolute;bottom:0;left:32%;width:36%;border:0;background:none;padding:0;cursor:pointer;text-align:center;color:var(--ink);font:inherit;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.45,0,.2,1),opacity 1.1s ease;will-change:transform}
+.wall .it .frame{display:block;width:100%}.wall .it .mat{display:block}.wall .it .art{aspect-ratio:4/5}
+.wall .it b{display:block;height:44px;padding-top:10px;font:700 17px/1.3 'Amiri',serif;direction:rtl;transition:opacity .8s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html[lang=en] .wall .it b{font-family:'Cormorant Garamond',serif;direction:ltr}
+.wall .it:not(.on) b{opacity:0}
+.wall .it:focus-visible{outline:none}.wall .it:focus-visible .frame{outline:3px solid var(--ink);outline-offset:3px}
+@media (min-width:600px){.wall .it b{font-size:19px}}
+.frame{background:var(--wine);padding:7px;box-shadow:0 12px 22px rgba(74,39,48,.25)}.mat{background:none;padding:0}
 .art{position:relative;overflow:hidden;background:var(--sky)}.art img{width:100%;height:100%;object-fit:cover}
 .art .c{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;right:10%;top:12%}.art .s{position:absolute;width:44%;height:38%;left:8%;bottom:8%}
-.wall .frame:nth-child(1){width:30%}.wall .frame:nth-child(2){width:38%}.wall .frame:nth-child(3){width:24%}
-@media (min-width:600px){.hero .wrap{padding-block:48px 60px}.wall{padding:36px 40px;gap:20px}}
+
+@media (min-width:600px){.hero .wrap{padding-block:48px 60px}.wall{padding:34px 0 18px}}
 @media (min-width:1024px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding-block:72px 80px}}
-@media (orientation:landscape) and (max-height:500px){.hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding-block:24px}.wall{padding:16px}}
+@media (orientation:landscape) and (max-height:500px){.hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding-block:24px}.wall{padding:14px 0 10px}}
 .intro{border-top:1px solid var(--beige)}
 .intro .text{max-width:44em;margin-inline:auto;text-align:center;font-family:'Amiri',serif;font-size:clamp(19px,3.2vw,24px);line-height:2}
 .intro .text p+p{margin-top:12px}
@@ -114,7 +121,7 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
       <p class="lead" id="heroLead"></p>
       <div class="acts"><a class="btn btn-main" href="#workshops">تصفّحي الورش</a><a class="btn btn-line" href="#schedule"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>جدول الشهر</a></div>
     </div>
-    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="wall" id="wall"></div>
   </div>
 </section>
 <section class="sec intro" id="intro" style="padding-top:44px">
@@ -129,7 +136,7 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
 .chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--beige);background:none;font-weight:600;font-size:14px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--cream)}
 .count{margin:16px 0 12px;font-size:14px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px 28px}
 .card{display:flex;flex-direction:column}.card .hang{background:var(--wall);padding:20px;display:grid;place-items:center}.card .frame{width:84%}.card .art{aspect-ratio:4/5}
 .card .body{padding-top:14px;display:flex;flex-direction:column;flex:1}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -209,8 +216,8 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
     <div class="sec-head"><h2>كيف تحجزين؟</h2></div>
     <div class="steps">
       <div class="step"><b>1</b><div><h3>اختاري الورشة والموعد</h3><p>من المعرض أو من جدول الشهر.</p></div></div>
-      <div class="step"><b>2</b><div><h3>راسلينا على واتساب</h3><p>اضغطي «احجزي» وتوصلنا رسالتكِ مباشرة.</p></div></div>
-      <div class="step"><b>3</b><div><h3>ادفعي بسرعة وتأكّد حجزكِ</h3><p>نرسل لكِ المكان وطريقة الدفع، ويتأكد مقعدكِ.</p></div></div>
+      <div class="step"><b>2</b><div><h3>احجزي وحوّلي المبلغ</h3><p>يُحجز مقعدكِ مؤقتًا، وتطلع لكِ بيانات التحويل مباشرة. ارفعي صورة الإيصال من نفس الصفحة.</p></div></div>
+      <div class="step"><b>3</b><div><h3>يوصلكِ التأكيد على إيميلكِ</h3><p>نتأكد من وصول التحويل ونرسل لكِ تأكيد الحجز والمكان.</p></div></div>
     </div>
     <div class="trust">
       <div class="tbox"><h3><svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>طرق الدفع</h3><div class="pay" id="pay"></div></div>
@@ -258,8 +265,8 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
 </section>
 
 <style>
-.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gal figure{margin:0}.gal .box{padding:4px;background:var(--paper);border:1px solid var(--beige)}.gal .art{aspect-ratio:1}.gal figcaption{font-size:13px;color:var(--muted);margin-top:4px}
-@media (min-width:600px){.gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}@media (min-width:1024px){.gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.gal figure{margin:0}.gal .box{padding:6px;background:var(--wine)}.gal .art{aspect-ratio:4/5}.gal figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+@media (min-width:600px){.gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}}@media (min-width:1024px){.gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pillars{display:grid;gap:14px}.pillar{border-top:3px solid var(--wine);padding-top:12px}.pillar h3{font-size:22px}.pillar p{color:var(--muted);font-size:15px}
 @media (min-width:600px){.pillars{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
 </style>
@@ -294,6 +301,7 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
       <label class="field">اسمكِ (اختياري)<input id="jName" maxlength="60" autocomplete="given-name"></label>
       <label class="field">رقم الجوال<input id="jPhone" class="tel" type="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel" maxlength="16"></label>
       <label class="chk"><input id="jOk" type="checkbox">أوافق على استلام العروض والأخبار عبر واتساب أو الرسائل، ويمكنني إلغاء الاشتراك في أي وقت.</label>
+      <p class="ahelp" style="margin:0"><a href="#privacy" data-pol="privacy" class="inl">سياسة الخصوصية</a></p>
       <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website">
       <button class="btn" type="submit">سجّليني</button>
       <p class="msg" id="jMsg" aria-live="polite"></p>
@@ -331,19 +339,24 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
 @media (min-width:600px){.nudge{bottom:20px;inset-inline:auto 20px}}
 </style>
 <section class="cta" id="contact">
-  <div class="wrap"><div><h2>عندكِ سؤال؟ راسلينا</h2><p>الاستفسارات والحجز عبر واتساب، ونساعدكِ تختارين الورشة المناسبة.</p></div><div class="links" id="links"></div></div>
+  <div class="wrap"><div><h2>عندكِ سؤال؟ راسلينا</h2><p>الاستفسارات والحجز عبر واتساب، ونساعدكِ تختارين الورشة المناسبة.</p><p class="loc"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-4px"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span>موقعنا: المنطقة الشرقية – الدمام، الخبر، الأحساء</span></p></div><div class="links" id="links"></div></div>
 </section>
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><div class="w">Sonder</div><p class="sub">وقت لكِ، وشيء يبقى منكِ. ورش فنية وتجارب إبداعية في المنطقة الشرقية.</p></div>
-      <div><a href="#workshops">الورش</a><a href="#schedule">جدول الشهر</a><a href="#reviews">تجارب العميلات</a><a href="#feedback">اقتراحات وشكاوى</a></div>
+      <div><div class="w">Sonder</div><p class="sub">وقت لكِ، وشيء يبقى منكِ. ورش فنية وتجارب إبداعية في المنطقة الشرقية.</p><p class="sub loc"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-4px"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span>المنطقة الشرقية – الدمام، الخبر، الأحساء</span></p></div>
+      <div><a href="#workshops">الورش</a><a href="#schedule">جدول الشهر</a><a href="#reviews">تجارب العميلات</a><a href="#feedback">اقتراحات وشكاوى</a><a href="#terms" data-pol="terms">الشروط والأحكام</a><a href="#privacy" data-pol="privacy">سياسة الخصوصية</a></div>
       <div id="flinks"></div>
     </div>
     <div class="bottom"><span>© <span id="yr"></span> سوندر</span><span><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;vertical-align:-3px"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg> وثيقة عمل حر رقم <span class="fl" id="flNo2"></span> · <a id="flLink2" href="#" target="_blank" rel="noopener" style="color:var(--wine);font-weight:600">تحققي منها في منصة العمل الحر</a></span></div>
   </div>
 </footer>
 <a class="btn btn-main fab wa" id="fab" href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20z"/></svg>احجزي عبر واتساب</a>
+<div class="nudge" id="resume" hidden role="status" style="z-index:36">
+  <h3 style="margin:0;font-size:20px">عندكِ حجز بانتظار التحويل</h3>
+  <p class="sub" style="font-size:15px"><span>رقم الحجز</span> <bdi id="rId" dir="ltr"></bdi> · <span>الوقت المتبقي</span> <bdi id="rClock" dir="ltr"></bdi></p>
+  <div class="row"><button class="btn btn-main" id="rGo" type="button">أكملي التحويل</button></div>
+</div>
 <div class="nudge" id="nudge" hidden role="dialog" aria-labelledby="nTitle">
   <h3 id="nTitle">تبين يوصلكِ خصمنا القادم؟</h3>
   <p class="sub" style="font-size:15px">سجّلي رقمكِ وكوني أول من تعرف بالورش الجديدة والعروض.</p>
@@ -355,7 +368,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
 .sheet{background:var(--cream);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px var(--pad) 24px}
 .sheet .x{position:sticky;top:0;margin-inline-start:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);cursor:pointer;z-index:2}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;margin-top:4px}.slides::-webkit-scrollbar{display:none}
-.slides .art{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;border-radius:6px}
+.slides .art{flex:0 0 100%;scroll-snap-align:center;height:min(62vh,560px);border-radius:6px;background:var(--wall)}.slides .art img{object-fit:contain}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:8px}.dots button{width:30px;height:30px;border:0;background:none;display:grid;place-items:center;cursor:pointer}.dots i{width:8px;height:8px;border-radius:50%;background:var(--beige)}.dots button[aria-current=true] i{background:var(--wine)}
 .sheet h3{font-size:28px;margin-top:10px}.sheet .det{margin-top:8px;color:var(--muted)}
 .sheet .blk{margin-top:16px;border-top:1px solid var(--beige);padding-top:12px}.sheet .blk h4{margin:0 0 6px;font:600 16px/1.5 'IBM Plex Sans Arabic',sans-serif}
@@ -402,13 +415,26 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
       <label class="field" id="fOrg" hidden>اسم الشركة أو الجهة<input id="bkOrg" maxlength="80" autocomplete="organization"></label>
       <label class="field">الاسم<input id="bkName" maxlength="60" autocomplete="name"></label>
       <label class="field">رقم الجوال<input id="bkPhone" class="tel" type="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel" maxlength="16"></label>
+      <label class="field">الإيميل (يوصلكِ عليه تأكيد الحجز)<input id="bkEmail" type="email" inputmode="email" dir="ltr" class="tel" maxlength="120" autocomplete="email" placeholder="name@example.com"></label>
       <label class="field">ملاحظات (اختياري)<textarea id="bkNotes" maxlength="600" style="min-height:80px"></textarea></label>
       <div class="field" id="fCode"><label for="bkCode">كود خصم (اختياري)</label><div class="code-row"><input id="bkCode" maxlength="20" autocomplete="off" dir="ltr" class="tel"><button class="btn btn-line" type="button" id="bkCodeBtn">تطبيق</button></div><p class="msg" id="bkCodeMsg" aria-live="polite"></p></div>
       <p class="total" id="bkTotal" aria-live="polite"></p>
+      <div class="policy" id="bkPolicy" hidden><b>سياسة الإلغاء</b><p id="bkPolicyText"></p><label class="chk"><input type="checkbox" id="bkAgree"><span>قرأت سياسة الإلغاء و</span><a href="#terms" data-pol="terms" class="inl">الشروط والأحكام</a><span>وأوافق عليها</span></label></div>
       <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website">
       <button class="btn btn-main" type="submit" id="bkSubmit">أكّدي الحجز</button>
       <p class="msg" id="bkMsg" aria-live="polite"></p>
     </form>
+    <div class="paystep" id="bkPay" hidden>
+      <h3 style="margin:0">خطوة أخيرة: حوّلي المبلغ</h3>
+      <p class="sub">مقعدكِ محجوز مؤقتًا. حوّلي المبلغ وارفعي صورة الإيصال قبل انتهاء الوقت. يتأكد الحجز بعد ما يوصل المبلغ لحسابنا.</p>
+      <div class="timer" id="pTimer" aria-live="off"><span id="pClock">30:00</span><small>الوقت المتبقي</small></div>
+      <div class="pbox"><div><small>رقم الحجز</small><b id="pId" dir="ltr"></b></div><div><small>المبلغ</small><b id="pTotal"></b></div></div>
+      <p class="pnote">اكتبي رقم الحجز <bdi id="pId2" dir="ltr"></bdi> في ملاحظة التحويل.</p>
+      <div class="pmethods" id="pMethods"></div>
+      <label class="btn btn-main upbtn"><svg class="ico" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span>ارفعي صورة الإيصال</span><input type="file" id="pFile" accept="image/*"></label>
+      <p class="msg" id="pMsg" aria-live="polite"></p>
+      <a class="linkbtn" id="pWa" href="#" target="_blank" rel="noopener">واجهتِ مشكلة؟ أرسلي الإيصال على واتساب</a>
+    </div>
     <div class="done" id="bkDone" hidden>
       <h3 id="bkDoneTitle"></h3>
       <p id="bkDoneText"></p>
@@ -428,6 +454,20 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:6px}
 .badge.paid{background:#E2E8D2;color:#3F4524}.badge.wait{background:#F6E6BF;color:#5B4513}.badge.off{background:#EEE3E3;color:#6B4F55}
 @media (min-width:600px){.accv .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.policy{border:1px solid var(--beige);border-radius:var(--r);padding:12px 14px;background:var(--paper);font-size:14px}.policy p{margin:4px 0 0;color:var(--muted)}
+.paystep{display:grid;gap:12px}
+.timer{display:flex;align-items:baseline;justify-content:center;gap:10px;background:var(--wine);color:var(--cream);border-radius:var(--r);padding:12px}
+.timer span{font:700 34px/1 'IBM Plex Sans Arabic',sans-serif;direction:ltr;font-variant-numeric:tabular-nums}.timer small{font-size:13px;opacity:.85}
+.timer.low{background:#9B3B2E}.timer.out{background:var(--muted)}
+.pbox{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pbox>div{background:var(--paper);border:1px solid var(--beige);border-radius:var(--r);padding:10px 12px}.pbox small{display:block;color:var(--muted);font-size:12px}.pbox b{font-size:19px}
+.pnote{margin:0;font-weight:600;color:var(--wine)}
+.pmethods{display:grid;gap:8px}
+.pm{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--paper);border:1px solid var(--beige);border-radius:var(--r);padding:10px 12px}
+.pm small{display:block;color:var(--muted);font-size:12px}.pm code{font:600 15px/1.4 'IBM Plex Sans Arabic',monospace;direction:ltr;unicode-bidi:isolate;word-break:break-all}
+.pm button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--wine);background:none;color:var(--wine);font:600 13px/1 inherit;cursor:pointer}
+.upbtn{position:relative;justify-content:center}.upbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.badge.sent{background:#E4DEF3;color:#3E3260}
+.loc{font-weight:600;margin-top:8px}
 .code-row{display:flex;gap:8px}.code-row input{flex:1;min-width:0}.code-row .btn{flex:none}
 .linkbtn{background:none;border:0;padding:0;color:var(--wine);font-weight:600;cursor:pointer;text-decoration:underline;min-height:44px}
 </style>
@@ -494,18 +534,35 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     <h3 id="admTitle" style="margin:0">لوحة التحكم</h3>
     <p class="ahelp">التغييرات تظهر في الموقع خلال ثوانٍ بعد الحفظ. حدّثي الصفحة لتشوفينها.</p>
     <div class="atabs" role="tablist">
-      <button type="button" role="tab" data-pane="pWs" aria-selected="true">الورش والأسعار</button>
+      <button type="button" role="tab" data-pane="pBk" aria-selected="true">الحجوزات</button>
+      <button type="button" role="tab" data-pane="pWs" aria-selected="false">الورش والأسعار</button>
       <button type="button" role="tab" data-pane="pDisc" aria-selected="false">الخصومات والمناسبات</button>
       <button type="button" role="tab" data-pane="pCodes" aria-selected="false">أكواد الخصم</button>
       <button type="button" role="tab" data-pane="pImg" aria-selected="false">صور الموقع</button>
+      <button type="button" role="tab" data-pane="pPay" aria-selected="false">الدفع والسياسة</button>
     </div>
     <p class="msg" id="admMsg" aria-live="polite"></p>
-    <div class="apane" id="pWs"></div>
+    <div class="apane" id="pBk"></div>
+    <div class="apane" id="pWs" hidden></div>
     <div class="apane" id="pDisc" hidden></div>
     <div class="apane" id="pCodes" hidden></div>
     <div class="apane" id="pImg" hidden></div>
+    <div class="apane" id="pPay" hidden></div>
   </div>
 </div>
+
+<div class="modal" id="pol" hidden role="dialog" aria-modal="true" aria-labelledby="polTitle" style="z-index:60">
+  <div class="sheet">
+    <button class="x" id="polClose" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="atabs" role="tablist"><button type="button" role="tab" data-pt="terms" aria-selected="true">الشروط والأحكام</button><button type="button" role="tab" data-pt="privacy" aria-selected="false">سياسة الخصوصية</button></div>
+    <h3 id="polTitle" style="margin:0"></h3>
+    <p class="ahelp" id="polDate"></p>
+    <div class="poltext" id="polBody"></div>
+  </div>
+</div>
+<style>.poltext h4{margin:18px 0 6px;font:700 19px/1.4 'Amiri',serif;color:var(--wine)}html[lang=en] .poltext h4{font-family:'Cormorant Garamond',serif}.poltext ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}.poltext li{line-height:1.8}a.inl{color:var(--wine);font-weight:700;text-decoration:underline;margin-inline:4px}
+.atabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 14px;padding-bottom:2px}.atabs button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--beige);background:var(--paper);color:var(--ink);font:600 14px/1 inherit;cursor:pointer}.atabs button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+.ahelp{font-size:13px;color:var(--muted)}</style>
 
 <noscript><p class="wrap" style="padding:20px">لعرض الورش فعّلي JavaScript في المتصفح، أو راسلينا على واتساب.</p></noscript>
 <script src="content.js"></script>
@@ -560,7 +617,16 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     'رقم الجوال غير صحيح، أو اتركيه فارغًا.': 'The mobile number is not valid. Fix it or leave it empty.', 'وصلتنا رسالتكِ، شكرًا لأنكِ تساعدينا نصير أحسن.': 'We received your message. Thank you for helping us improve.',
     'اكتبي تجربتكِ بكلمتين على الأقل.': 'Please write a few words about your experience.',
     'احجزي مقعدكِ': 'Book your seat',
-    'حسابي': 'My account', 'كود خصم (اختياري)': 'Discount code (optional)', 'تطبيق': 'Apply', 'الكود غير صالح أو انتهى.': 'This code is not valid or has expired.', 'تم تطبيق الكود. يُحسب أفضل سعر لكِ تلقائيًا.': 'Code applied. You automatically get the best price.', 'دخول': 'Sign in', 'تسجيل الدخول': 'Sign in', 'حسابكِ في سوندر': 'Your SONDER account',
+    'حسابي': 'My account', 'الشروط والأحكام': 'Terms and conditions', 'سياسة الخصوصية': 'Privacy policy', 'قرأت سياسة الإلغاء و': 'I have read the cancellation policy and the', 'وأوافق عليها': 'and I agree to them', 'موقعنا: المنطقة الشرقية – الدمام، الخبر، الأحساء': 'Where we are: Eastern Province – Dammam, Khobar, Al-Ahsa', 'المنطقة الشرقية – الدمام، الخبر، الأحساء': 'Eastern Province – Dammam, Khobar, Al-Ahsa', 'الإيميل (يوصلكِ عليه تأكيد الحجز)': 'Email (your confirmation is sent here)', 'سياسة الإلغاء': 'Cancellation policy', 'قرأت سياسة الإلغاء وأوافق عليها': 'I have read and agree to the cancellation policy',
+    'خطوة أخيرة: حوّلي المبلغ': 'Last step: make the transfer', 'مقعدكِ محجوز مؤقتًا. حوّلي المبلغ وارفعي صورة الإيصال قبل انتهاء الوقت. يتأكد الحجز بعد ما يوصل المبلغ لحسابنا.': 'Your seat is held for you. Transfer the amount and upload the receipt before the time runs out. Your booking is confirmed once the amount reaches our account.',
+    'الوقت المتبقي': 'Time left', 'رقم الحجز': 'Booking no.', 'المبلغ': 'Amount', 'اكتبي رقم الحجز': 'Write booking number', 'في ملاحظة التحويل.': 'in the transfer note.', 'ارفعي صورة الإيصال': 'Upload the receipt', 'واجهتِ مشكلة؟ أرسلي الإيصال على واتساب': 'Having trouble? Send the receipt on WhatsApp',
+    'نسخ': 'Copy', 'تم النسخ ✓': 'Copied ✓', 'راسلينا على واتساب ونرسل لكِ بيانات التحويل.': 'Message us on WhatsApp and we will send you the transfer details.',
+    'انتهت مهلة التحويل ورجع المقعد متاح. تقدرين تحجزين من جديد، أو راسلينا على واتساب إذا حوّلتِ.': 'The transfer time is over and the seat was released. You can book again, or message us on WhatsApp if you already transferred.',
+    'جاري رفع الإيصال…': 'Uploading the receipt…', 'استلمنا إيصالكِ ✓': 'We received your receipt ✓', 'الصورة غير مدعومة. صوّري الإيصال أو خذي لقطة شاشة وارفعيها.': 'This image is not supported. Take a photo or screenshot of the receipt and upload it.',
+    'ما وصلت الصورة، جرّبي مرة ثانية أو أرسلي الإيصال على واتساب.': 'The image did not upload. Try again or send the receipt on WhatsApp.', 'اكتبي إيميل صحيح عشان يوصلكِ تأكيد الحجز.': 'Please enter a valid email so we can send your confirmation.',
+    'وافقي على سياسة الإلغاء لإكمال الحجز.': 'Please agree to the cancellation policy to continue.', 'عندكِ حجز بانتظار التحويل': 'You have a booking awaiting transfer', 'أكملي التحويل': 'Complete the transfer', 'حوّلي وارفعي الإيصال': 'Transfer and upload receipt',
+    'احجزي وحوّلي المبلغ': 'Book and transfer the amount', 'يُحجز مقعدكِ مؤقتًا، وتطلع لكِ بيانات التحويل مباشرة. ارفعي صورة الإيصال من نفس الصفحة.': 'Your seat is held and the transfer details appear right away. Upload the receipt on the same page.',
+    'يوصلكِ التأكيد على إيميلكِ': 'Your confirmation arrives by email', 'نتأكد من وصول التحويل ونرسل لكِ تأكيد الحجز والمكان.': 'We check the transfer and email you the confirmation and location.', 'كود خصم (اختياري)': 'Discount code (optional)', 'تطبيق': 'Apply', 'الكود غير صالح أو انتهى.': 'This code is not valid or has expired.', 'تم تطبيق الكود. يُحسب أفضل سعر لكِ تلقائيًا.': 'Code applied. You automatically get the best price.', 'دخول': 'Sign in', 'تسجيل الدخول': 'Sign in', 'حسابكِ في سوندر': 'Your SONDER account',
     'سجّلي دخولكِ بإيميلكِ، وتشوفين حجوزاتكِ وحالة الدفع، وتنحفظ بياناتكِ للحجز القادم. التسجيل اختياري.': 'Sign in with your email to see your bookings and payment status, and save your details for next time. Signing in is optional.',
     'الإيميل': 'Email', 'أرسلي رمز الدخول': 'Send sign-in code', 'نستخدم إيميلكِ لتسجيل الدخول وتفاصيل الحجز فقط.': 'We use your email only for signing in and booking details.',
     'اكتبي الرمز': 'Enter the code', 'أرسلنا رمزًا من 6 أرقام إلى': 'We sent a 6-digit code to', 'إذا ما لقيتيه، شوفي مجلد الرسائل غير المرغوبة.': 'If you cannot find it, check your spam folder.',
@@ -620,6 +686,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   };
   const WA = '<svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20z"/></svg>';
   const ICO = {
+    age: '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 10.5v5M8.5 10.5l-1 1M11.5 13h4M13.5 11v4"/></svg>',
     time: '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     people: '<svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.8 3 6"/></svg>',
     pin: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
@@ -675,7 +742,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   const priceHTML = (w) => { const p = priceOf(w); if (!p) return ''; return `<div class="price"><span class="now">${p.now} ${SAR()}</span>${p.was ? `<del>${p.was} ${SAR()}</del>` : ''}${p.note ? `<span class="note">${esc(p.note)}</span>` : ''}</div>`; };
   const ratingOf = (id) => { const r = reviews.filter((x) => x.workshop === id && x.rating); return r.length ? { avg: r.reduce((a, b) => a + b.rating, 0) / r.length, n: r.length } : null; };
   const rateHTML = (id) => { const r = ratingOf(id); return r ? `<span class="stars" aria-hidden="true">${stars(r.avg)}</span> ${r.avg.toFixed(1)} (${r.n})` : ''; };
-  const facts = (w) => [['duration', ICO.time], ['seats', ICO.people], ['place', ICO.pin]].map(([k, ic]) => (L(w, k) ? `<li>${ic}${esc(L(w, k))}</li>` : '')).join('');
+  const facts = (w) => [['duration', ICO.time], ['seats', ICO.people], ['age', ICO.age], ['place', ICO.pin]].map(([k, ic]) => (L(w, k) ? `<li>${ic}${esc(L(w, k))}</li>` : '')).join('');
 
   /* ---------- render ---------- */
   function renderStatic() {
@@ -685,11 +752,11 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     $('heroEb').textContent = L(H, 'eyebrow'); $('heroTitle').textContent = L(H, 'title'); $('heroLead').textContent = I[0] || '';
     $('introText').innerHTML = I.slice(1).map((p, i) => `<p class="${i > 1 ? 'more' : ''}">${esc(p)}</p>`).join('');
     const hi = H.images || [];
-    $('wall').innerHTML = [0, 1, 2].map((i) => `<div class="frame"><div class="mat">${art(hi[i], i, '', 'aspect-ratio:' + ['4/5', '1', '3/4'][i])}</div></div>`).join('');
+    renderWall();
     $('pay').innerHTML = ((isEn() && D.payment_en) || D.payment || []).map((p) => `<span>${esc(p)}</span>`).join('');
     const F = D.freelance || {};
     $('flNo').textContent = F.number || ''; $('flNo2').textContent = F.number || ''; $('flLink').href = F.verifyUrl || '#'; $('flLink2').href = F.verifyUrl || '#';
-    $('gal').innerHTML = (D.gallery || []).map((g, i) => `<figure><div class="box">${art(g.image, i + 2, L(g, 'caption'))}</div><figcaption>${esc(L(g, 'caption'))}</figcaption></figure>`).join('');
+    $('gal').innerHTML = (D.gallery || []).filter((g) => g.image).map((g, i) => `<figure><div class="box">${art(g.image, i + 2, L(g, 'caption'))}</div><figcaption>${esc(L(g, 'caption'))}</figcaption></figure>`).join('');
     const A = D.about || {}; $('mission').textContent = L(A, 'mission'); $('vision').textContent = L(A, 'vision'); $('different').textContent = L(A, 'different');
     const items = [
       C.whatsapp && { href: C.whatsapp, label: t('واتساب'), solid: true, ico: WA },
@@ -702,11 +769,61 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     $('yr').textContent = new Date().getFullYear();
   }
 
+  // الواجهة: إطار كبير في الوسط وصغيران على الجانبين، وكل بضع ثوانٍ تنتقل ورشة جديدة للوسط بحركة بطيئة
+  let wallCur = 0, wallTimer = null, wallHold = false, wallN = 0;
+  function renderWall() {
+    const src = (typeof list !== 'undefined' && list.length) ? list : [];
+    const items = src.length ? src.map((w, i) => ({ id: w.id, name: L(w, 'name'), img: (w.images || []).filter(Boolean)[0] || '', i }))
+      : ((D.hero || {}).images || []).filter(Boolean).map((u, i) => ({ id: '', name: '', img: u, i }));
+    wallN = items.length;
+    if (!wallN) { $('wall').innerHTML = ''; return; }
+    if (wallCur >= wallN) wallCur = 0;
+    $('wall').innerHTML = `<div class="stage">${items.map((x, i) => `<button type="button" class="it" data-i="${i}"${x.id ? ` data-id="${esc(x.id)}"` : ''} aria-label="${esc(x.name || t('صورة'))}"><span class="frame"><span class="mat">${art(x.img, x.i, x.name)}</span></span><b>${esc(x.name)}</b></button>`).join('')}</div>`;
+    placeWall(); startWall();
+  }
+  function placeWall() {
+    const rtl = !isEn();
+    $('wall').querySelectorAll('.it').forEach((el) => {
+      const i = +el.dataset.i; let d = ((i - wallCur) % wallN + wallN) % wallN; if (d > wallN / 2) d -= wallN;
+      const side = rtl ? -1 : 1, a = Math.abs(d);
+      const x = d * side * (a === 1 ? 97 : 170), sc = a === 0 ? 1 : a === 1 ? 0.64 : 0.45;
+      el.style.transform = `translateX(${x}%) scale(${sc})`;
+      el.style.opacity = a > 1 ? '0' : '1';
+      el.style.zIndex = String(10 - a);
+      el.style.pointerEvents = a > 1 ? 'none' : '';
+      el.tabIndex = a > 1 ? -1 : 0;
+      el.classList.toggle('on', a === 0);
+    });
+  }
+  const wallGo = (step) => { if (wallN < 2) return; wallCur = (wallCur + step + wallN) % wallN; placeWall(); };
+  function startWall() {
+    clearInterval(wallTimer);
+    if (wallN < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    wallTimer = setInterval(() => { if (!wallHold && !document.hidden) wallGo(1); }, 3000);
+  }
+  const W = $('wall');
+  W.addEventListener('click', (e) => {
+    const b = e.target.closest('.it'); if (!b) return;
+    const i = +b.dataset.i;
+    if (i === wallCur) { if (b.dataset.id) openWs(b.dataset.id); }
+    else { wallCur = i; placeWall(); startWall(); }
+  });
+  W.addEventListener('mouseenter', () => { wallHold = true; }); W.addEventListener('mouseleave', () => { wallHold = false; });
+  W.addEventListener('focusin', () => { wallHold = true; }); W.addEventListener('focusout', () => { wallHold = false; });
+  let tx = null;
+  W.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; wallHold = true; }, { passive: true });
+  W.addEventListener('touchend', (e) => {
+    const dx = tx == null ? 0 : e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) { wallGo((dx > 0) === !isEn() ? 1 : -1); startWall(); }
+    setTimeout(() => { wallHold = false; }, 2500);
+  }, { passive: true });
+
   function renderData() {
-    list = (D.workshops || []).filter((w) => w.visible !== false && !w.archived).map((w, i) => ({ ...w, id: w.id || 'w' + i, i, hay: norm([w.name, w.short, w.details, w.keywords, w.duration, w.name_en, w.short_en, w.details_en, w.keywords_en].join(' ')) }));
+    list = (D.workshops || []).filter((w) => w.visible !== false && !w.archived).map((w, i) => ({ ...w, id: w.id || 'w' + i, i, hay: norm([w.name, w.short, w.details, w.keywords, w.duration, w.name_en, w.short_en, w.details_en, w.keywords_en, w.age, w.age_en].join(' ')) }));
     cats = D.categories || [];
     sched = (D.schedule || []).filter((s) => s.date).map((s) => { const cap = Number(s.capacity) || 6; const left = s.left !== undefined && s.left !== '' ? Number(s.left) : (s.seats !== undefined && s.seats !== '' ? Number(s.seats) : cap); return { ...s, capacity: cap, left: Math.max(0, left) }; }).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     reviews = (D.reviews || []).filter((r) => r.comment || r.rating);
+    renderWall();
     const oc = (D.occasions || []).slice().sort((a, b) => b.percent - a.percent)[0];
     const auto = oc ? (isEn() ? `${L(oc, 'name')}: ${oc.percent}% off${(oc.workshops || []).length ? ' selected workshops' : ' all workshops'}${oc.until ? ' until ' + dateLabel(oc.until) : ''}` : `بمناسبة ${oc.name}: خصم ${oc.percent}٪ على ${(oc.workshops || []).length ? 'ورش مختارة' : 'كل الورش'}${oc.until ? ' حتى ' + dateLabel(oc.until) : ''}`) : '';
     const ann = $('ann'), at = L(D, 'announcement') || auto; ann.textContent = at; ann.hidden = !at;
@@ -852,6 +969,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     const p = w && kind !== 'company' ? priceOf(w, true) : null, n = +$('bkPeople').value || 0;
     $('bkTotal').innerHTML = p && n ? `${t('الإجمالي')}: ${p.now * n} ${SAR()} <small>(${p.now} × ${n})</small>${p.note ? `<br><small>${esc(p.note)}</small>` : ''}` : '';
     $('fCode').hidden = kind === 'company' || !D.api;
+    const pol = L(D, 'policy'); $('bkPolicy').hidden = !pol || kind !== 'single'; $('bkPolicyText').textContent = pol;
   }
   function openBook(id, key) {
     $('bkWs').innerHTML = list.map((w) => `<option value="${esc(w.id)}">${esc(L(w, 'name'))}</option>`).join('');
@@ -860,10 +978,11 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     $('bkForm').hidden = false; $('bkDone').hidden = true; $('bkMsg').textContent = ''; $('bkMsg').dataset.ar = '';
     codeInfo = null; $('bkCode').value = ''; $('bkCodeMsg').textContent = '';
     bkFill(key);
-    if (me) { if (!$('bkName').value) $('bkName').value = me.name || ''; if (!$('bkPhone').value) $('bkPhone').value = me.phone || ''; }
+    if (me) { if (!$('bkName').value) $('bkName').value = me.name || ''; if (!$('bkPhone').value) $('bkPhone').value = me.phone || ''; if (!$('bkEmail').value) $('bkEmail').value = me.email || ''; }
+    $('bkPay').hidden = true; $('bkAgree').checked = false;
     bkLast = document.activeElement; bk.hidden = false; document.body.style.overflow = 'hidden'; $('bkClose').focus();
   }
-  const closeBook = () => { bk.hidden = true; document.body.style.overflow = ''; if (bkLast) bkLast.focus(); };
+  const closeBook = () => { bk.hidden = true; document.body.style.overflow = ''; clearInterval(payTimer); $('bkWa').hidden = false; if (bkLast) bkLast.focus(); setTimeout(showResume, 0); };
   $('bkClose').addEventListener('click', closeBook); $('bkOk').addEventListener('click', closeBook);
   bk.addEventListener('click', (e) => { if (e.target === bk) closeBook(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bk.hidden) closeBook(); });
@@ -890,11 +1009,14 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     if (kind === 'company' && !$('bkOrg').value.trim()) { say(m, 'err', 'اكتبي اسم الشركة أو الجهة.'); $('bkOrg').focus(); return; }
     if (!name) { say(m, 'err', 'اكتبي اسمكِ.'); $('bkName').focus(); return; }
     if (!phoneOk(phone)) { say(m, 'err', 'اكتبي رقم جوال سعودي صحيح، مثل 05xxxxxxxx'); $('bkPhone').focus(); return; }
+    const email = $('bkEmail').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { say(m, 'err', 'اكتبي إيميل صحيح عشان يوصلكِ تأكيد الحجز.'); $('bkEmail').focus(); return; }
+    if (!$('bkPolicy').hidden && !$('bkAgree').checked) { say(m, 'err', 'وافقي على سياسة الإلغاء لإكمال الحجز.'); $('bkAgree').focus(); return; }
     let date = '', time = '';
     if (kind === 'single') { [date, time] = ($('bkSess').value || '|').split('|'); if (!date) return; }
     else date = $('bkDate').value || '';
     const people = kind === 'company' ? Math.max(1, +$('bkCount').value || 0) : +$('bkPeople').value;
-    bkSaved = { type: 'booking', code: codeInfo ? codeInfo.code : '', kind, workshop: $('bkWs').value, date, time, people, name, phone, org: $('bkOrg').value.trim(), notes: $('bkNotes').value.trim(), website: hp(e.target) };
+    bkSaved = { type: 'booking', code: codeInfo ? codeInfo.code : '', kind, workshop: $('bkWs').value, date, time, people, name, phone, email, org: $('bkOrg').value.trim(), notes: $('bkNotes').value.trim(), website: hp(e.target) };
     if (!D.api) { bkDone(false); return; }
     $('bkSubmit').disabled = true;
     say(m, '', 'جاري الإرسال…');
@@ -906,10 +1028,78 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
         throw new Error(j.error || 'x');
       }
       if (kind === 'single') { const s = sched.find((x) => x.workshop === bkSaved.workshop && x.date === date && x.time === time); if (s) s.left = Math.max(0, s.left - people); drawCal(); }
-      e.target.reset(); bkDone(true); if (token) loadMe();
-    } catch (err) { say(m, 'err', err.message === 'phone' ? 'تأكدي من رقم الجوال.' : 'ما وصلت الرسالة، جرّبي مرة ثانية أو راسلينا على واتساب.'); }
+      e.target.reset();
+      if (j.pending) openPay({ id: j.id, key: j.key, hold: j.hold, total: j.total, ws: bkSaved.workshop, date, time, people });
+      else bkDone(true);
+      if (token) loadMe();
+    } catch (err) { say(m, 'err', err.message === 'phone' ? 'تأكدي من رقم الجوال.' : err.message === 'email' ? 'اكتبي إيميل صحيح عشان يوصلكِ تأكيد الحجز.' : 'ما وصلت الرسالة، جرّبي مرة ثانية أو راسلينا على واتساب.'); }
     finally { $('bkSubmit').disabled = false; }
   });
+
+  /* ---------- payment step: countdown, transfer details, receipt upload ---------- */
+  let payCur = null, payTimer = null;
+  const PKEY = 'sonder_pending';
+  const savePending = (p) => { try { p ? localStorage.setItem(PKEY, JSON.stringify(p)) : localStorage.removeItem(PKEY); } catch (_) {} };
+  const loadPending = () => { try { const p = JSON.parse(localStorage.getItem(PKEY) || 'null'); return p && new Date(p.hold).getTime() > Date.now() ? p : null; } catch (_) { return null; } };
+  const left = (p) => Math.max(0, new Date(p.hold).getTime() - Date.now());
+  const mmss = (ms) => { const s2 = Math.ceil(ms / 1000), m = Math.floor(s2 / 60); return `${String(m).padStart(2, '0')}:${String(s2 % 60).padStart(2, '0')}`; };
+  function payWa(p) {
+    const digits = String(C.whatsappNumber || '').replace(/\D/g, '');
+    const msg = isEn() ? `Hello SONDER, here is the transfer receipt for booking ${p.id} (${p.total} SAR).` : `مرحبًا سوندر، هذا إيصال التحويل لحجز رقم ${p.id} بمبلغ ${p.total} ر.س.`;
+    return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}` : (C.whatsapp || '#');
+  }
+  function openPay(p) {
+    payCur = p; if (p.key) savePending(p);
+    $('bkForm').hidden = true; $('bkDone').hidden = true; $('bkPay').hidden = false; $('resume').hidden = true;
+    if (bk.hidden) { bkLast = document.activeElement; bk.hidden = false; document.body.style.overflow = 'hidden'; }
+    $('pId').textContent = p.id; $('pId2').textContent = p.id; $('pTotal').textContent = `${p.total} ${SAR()}`;
+    const P = D.pay || [];
+    $('pMethods').innerHTML = P.length ? P.map((x) => `<div class="pm"><div><small>${esc(L(x, 'name'))}${x.holder ? ' · ' + esc(x.holder) : ''}</small><code>${esc(x.value)}</code></div><button type="button" data-copy="${esc(x.value)}">${t('نسخ')}</button></div>`).join('')
+      : `<p class="sub">${t('راسلينا على واتساب ونرسل لكِ بيانات التحويل.')}</p>`;
+    $('pWa').href = payWa(p); $('pMsg').textContent = ''; $('pFile').disabled = false; $('pFile').value = '';
+    tickPay(); clearInterval(payTimer); payTimer = setInterval(tickPay, 1000);
+    setTimeout(() => $('bkClose').focus(), 50);
+  }
+  function tickPay() {
+    if (!payCur) return;
+    const ms = left(payCur), el = $('pTimer');
+    $('pClock').textContent = mmss(ms); el.classList.toggle('low', ms < 5 * 60000 && ms > 0); el.classList.toggle('out', ms <= 0);
+    if (ms <= 0) {
+      clearInterval(payTimer); savePending(null); $('pFile').disabled = true;
+      say($('pMsg'), 'err', 'انتهت مهلة التحويل ورجع المقعد متاح. تقدرين تحجزين من جديد، أو راسلينا على واتساب إذا حوّلتِ.');
+    }
+  }
+  $('pMethods').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (_) { const ta = document.createElement('textarea'); ta.value = b.dataset.copy; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+    b.textContent = t('تم النسخ ✓'); setTimeout(() => { b.textContent = t('نسخ'); }, 1800);
+  });
+  $('pFile').addEventListener('change', async () => {
+    const f = $('pFile').files && $('pFile').files[0], m = $('pMsg'); if (!f || !payCur) return;
+    if (left(payCur) <= -5 * 60000) { tickPay(); return; }
+    say(m, '', 'جاري رفع الإيصال…'); $('pFile').disabled = true;
+    try {
+      const data = await shrink(f);
+      const j = await api({ type: 'receipt', id: payCur.id, key: payCur.key || '', token, data });
+      if (!j.ok) throw new Error(j.error);
+      clearInterval(payTimer); savePending(null);
+      $('bkPay').hidden = true; $('bkDone').hidden = false; $('bkWa').hidden = true;
+      $('bkDoneTitle').textContent = t('استلمنا إيصالكِ ✓');
+      $('bkDoneText').textContent = isEn() ? `Booking ${payCur.id} is awaiting confirmation. Once the amount reaches our account, your confirmation will arrive by email.` : `حجزكِ رقم ${payCur.id} بانتظار التأكيد. بنتأكد من وصول المبلغ لحسابنا، وبعدها يوصلكِ تأكيد الحجز على إيميلكِ.`;
+      payCur = null; if (token) loadMe();
+    } catch (err) {
+      $('pFile').disabled = false; $('pFile').value = '';
+      say(m, 'err', err.message === 'expired' ? 'انتهت مهلة التحويل ورجع المقعد متاح. تقدرين تحجزين من جديد، أو راسلينا على واتساب إذا حوّلتِ.' : err.message === 'image' ? 'الصورة غير مدعومة. صوّري الإيصال أو خذي لقطة شاشة وارفعيها.' : 'ما وصلت الصورة، جرّبي مرة ثانية أو أرسلي الإيصال على واتساب.');
+    }
+  });
+  let resumeTimer = null;
+  function showResume() {
+    const p = loadPending(); if (!p || !bk.hidden) { $('resume').hidden = true; return; }
+    $('nudge').hidden = true; $('rId').textContent = p.id; $('resume').hidden = false;
+    clearInterval(resumeTimer); resumeTimer = setInterval(() => { const ms = left(p); $('rClock').textContent = mmss(ms); if (ms <= 0) { clearInterval(resumeTimer); savePending(null); $('resume').hidden = true; } }, 1000);
+    $('rClock').textContent = mmss(left(p));
+  }
+  $('rGo').addEventListener('click', () => { const p = loadPending(); if (p) { bkLast = document.activeElement; openPay(p); } else $('resume').hidden = true; });
 
   /* ---------- discount code ---------- */
   $('bkCodeBtn').addEventListener('click', async () => {
@@ -926,7 +1116,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   const acc = $('acc'); let accLast = null, me = null, token = '', pendingEmail = '';
   try { token = localStorage.getItem('sonder_token') || ''; } catch (_) {}
   const api = async (data) => { const r = await fetch(D.api, { method: 'POST', body: JSON.stringify({ ...data, lang }) }); return r.json(); };
-  const STATUS_EN = { 'جديد - بانتظار الدفع': 'New, awaiting payment', 'طلب بانتظار الموافقة': 'Request awaiting approval', 'مؤكد': 'Confirmed', 'مدفوع': 'Paid', 'ملغي': 'Cancelled' };
+  const STATUS_EN = { 'بانتظار التحويل': 'Awaiting transfer', 'تم إرسال الإيصال': 'Receipt sent, awaiting confirmation', 'جديد - بانتظار الدفع': 'New, awaiting payment', 'طلب بانتظار الموافقة': 'Request awaiting approval', 'مؤكد': 'Confirmed', 'مدفوع': 'Paid', 'ملغي': 'Cancelled' };
   const KIND_EN = { 'فردي': 'Individual', 'مجموعة': 'Group', 'شركة أو جهة': 'Company' };
   const accView = (v) => { ['vEmail', 'vCode', 'vAcc'].forEach((x) => { $(x).hidden = x !== v; }); };
   function drawAccBtn() { const n = me && (me.name || me.email); $('accLab').textContent = n ? String(n).split(/[\s@]/)[0] : t('دخول'); $('accBtn').setAttribute('aria-label', t(me ? 'حسابي' : 'تسجيل الدخول')); }
@@ -937,9 +1127,10 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     $('myBk').innerHTML = (bookings || []).length ? bookings.map((b) => {
       const w = wsById(b.workshop), name = w ? L(w, 'name') : b.workshopName;
       const st = isEn() ? (STATUS_EN[b.status] || b.status) : b.status;
-      const badge = b.paid ? `<span class="badge paid">${t('الدفع موثّق ✓')}</span>` : b.status === 'ملغي' ? `<span class="badge off">${esc(st)}</span>` : `<span class="badge wait">${esc(st)}</span>`;
+      const badge = b.paid ? `<span class="badge paid">${t('الدفع موثّق ✓')}</span>` : b.status === 'ملغي' ? `<span class="badge off">${esc(st)}</span>` : `<span class="badge ${b.status === 'تم إرسال الإيصال' ? 'sent' : 'wait'}">${esc(st)}</span>`;
+      const up = b.hold && b.id ? `<button class="btn btn-main" type="button" style="margin-top:8px;width:100%" data-pay="${esc(b.id)}" data-hold="${esc(b.hold)}" data-total="${esc(b.total)}">${t('حوّلي وارفعي الإيصال')}</button>` : '';
       const meta = [b.date ? dateLabel(b.date) : '', tm(b.time), (isEn() ? `${b.people} ${+b.people === 1 ? "person" : "people"}` : `${b.people} ${+b.people === 1 ? 'شخص' : 'أشخاص'}`), b.total ? `${b.total} ${SAR()}` : '', isEn() ? (KIND_EN[b.kind] || b.kind) : b.kind].filter(Boolean).map(esc).join(' · ');
-      return `<div class="it"><h4>${esc(name)}</h4><div class="meta">${meta}</div>${badge}</div>`;
+      return `<div class="it"><h4>${esc(name)}${b.id ? ` <small class="sub" dir="ltr" style="font:500 13px inherit">${esc(b.id)}</small>` : ''}</h4><div class="meta">${meta}</div>${badge}${up}</div>`;
     }).join('') : `<p class="sub">${t('ما عندكِ حجوزات للحين.')}</p>`;
   }
   async function loadMe() {
@@ -954,6 +1145,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     if (me) { accView('vAcc'); drawMe(meBookings); } else { accView('vEmail'); setTimeout(() => $('aEmail').focus(), 50); }
     if (!D.api) say($('aMsg1'), 'err', 'هذا النموذج يعمل بعد ربط الموقع بجدول التحكم.');
   }
+  $('myBk').addEventListener('click', (e) => { const b = e.target.closest('[data-pay]'); if (!b) return; closeAcc(); bkLast = $('accBtn'); openPay({ id: b.dataset.pay, hold: b.dataset.hold, total: b.dataset.total, key: '' }); });
   const closeAcc = () => { acc.hidden = true; document.body.style.overflow = ''; if (accLast) accLast.focus(); };
   $('accBtn').addEventListener('click', openAcc); $('accClose').addEventListener('click', closeAcc);
   acc.addEventListener('click', (e) => { if (e.target === acc) closeAcc(); });
@@ -990,12 +1182,12 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   /* ---------- admin panel ---------- */
   let isAdm = false, AD = null; const adm = $('adm');
   const amsg = (cls, m) => { const el = $('admMsg'); el.className = 'msg' + (cls ? ' ' + cls : ''); el.textContent = m; };
-  const AERR = { auth: 'انتهت الجلسة أو هذا الإيميل غير مسجل كأدمن.', number: 'تأكدي من الأرقام.', sale: 'السعر بعد الخصم لازم يكون أقل من السعر.', url: 'رابط صورة غير صحيح.', date: 'اكتبي التاريخ بصيغة شهر-يوم مثل 09-23.', name: 'اكتبي الاسم.', exists: 'الكود موجود من قبل.', changed: 'الجدول تغيّر، أعيدي فتح اللوحة.', image: 'الصورة كبيرة أو غير مدعومة.' };
+  const AERR = { auth: 'انتهت الجلسة أو هذا الإيميل غير مسجل كأدمن.', number: 'تأكدي من الأرقام.', sale: 'السعر بعد الخصم لازم يكون أقل من السعر.', url: 'رابط صورة غير صحيح.', date: 'اكتبي التاريخ بصيغة شهر-يوم مثل 09-23.', name: 'اكتبي الاسم.', exists: 'الكود موجود من قبل.', changed: 'الجدول تغيّر، أعيدي فتح اللوحة.', iban: 'الآيبان لازم يبدأ بـ SA وبعده 22 رقم.', booking: 'ما لقيت الحجز، اضغطي تحديث.', image: 'الصورة كبيرة أو غير مدعومة.' };
   const aerr = (e) => AERR[e] || 'ما وصلت الرسالة، جرّبي مرة ثانية.';
   const aval = (el, sel) => el.querySelector(sel).value.trim();
   async function adminCall(data, okMsg) {
     amsg('', 'جاري الحفظ…');
-    try { const j = await api({ ...data, token }); if (!j.ok) throw new Error(j.error); if (j.workshops || j.occasions) { AD = { ...AD, ...j }; drawAdmin(); } amsg('ok', okMsg || 'تم الحفظ.'); return j; }
+    try { const j = await api({ ...data, token }); if (!j.ok) throw new Error(j.error); if (j.workshops || j.occasions || j.bookings) { AD = { ...AD, ...j }; drawAdmin(); } amsg('ok', okMsg || 'تم الحفظ.'); return j; }
     catch (err) { amsg('err', aerr(err.message)); return null; }
   }
   async function shrink(file) {
@@ -1020,7 +1212,9 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
         <div class="row3"><label class="field">السعر (ر.س)<input data-k="price" inputmode="decimal" value="${esc(w.price)}" placeholder="فارغ = بدون سعر"></label>
         <label class="field">السعر بعد الخصم<input data-k="salePrice" inputmode="decimal" value="${esc(w.salePrice)}" placeholder="اختياري"></label>
         <label class="field">ملاحظة الخصم<input data-k="saleNote" maxlength="80" value="${esc(w.saleNote)}" placeholder="مثل: سعر خاص لأول 6 عميلات"></label></div>
-        <label class="field">ملاحظة الخصم بالإنجليزي (اختياري)<input data-k="saleNote_en" maxlength="80" dir="ltr" value="${esc(w.saleNote_en)}"></label>
+        <div class="row2"><label class="field">ملاحظة الخصم بالإنجليزي (اختياري)<input data-k="saleNote_en" maxlength="80" dir="ltr" value="${esc(w.saleNote_en)}"></label>
+        <label class="field">العمر (اختياري)<input data-k="age" maxlength="40" value="${esc(w.age)}" placeholder="مثل: للأعمار 14 سنة فما فوق"></label></div>
+        <label class="field">العمر بالإنجليزي (اختياري)<input data-k="age_en" maxlength="40" dir="ltr" value="${esc(w.age_en)}" placeholder="Ages 14+"></label>
         <div class="thumbs">${thumbs(w.images, w.id)}</div>
         <button class="btn btn-main" type="button" data-save-ws>حفظ ${esc(w.name)}</button></div>`).join('');
     const S = AD.settings || {};
@@ -1036,6 +1230,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
       <p class="ahelp">يتفعّل الخصم تلقائيًا كل سنة في أيام المناسبة، والهجري يتحرك مع تقويم أم القرى. إذا اجتمع أكثر من خصم، تحصل العميلة على الأفضل لها فقط. اتركي «الورش» فارغة لتشمل كل الورش، أو اكتبي معرفاتها مثل: lamp, felt</p>
       ${AD.occasions.map((o) => occCard(o)).join('')}
       ${occCard({ row: 0, name: '', name_en: '', cal: 'ميلادي', from: '', to: '', percent: '', workshops: [], enabled: true })}`;
+    drawBookings(); drawPay();
     $('pCodes').innerHTML = `<p class="ahelp">أعطي الكود لعميلة أو انشريه، وتكتبه عند الحجز. الحد الأقصى فارغ = بدون حد.</p>` + AD.codes.map((c) => codeCard(c)).join('') + codeCard({ row: 0, code: '', percent: '', expires: '', max: '', used: 0, enabled: true });
     $('pImg').innerHTML = `
       <div class="acard" data-img="hero"><h4>صور الواجهة (3 صور)</h4><p class="ahelp">بالترتيب: الكبيرة، ثم الوسطى، ثم الأخيرة.</p><div class="thumbs">${thumbs(AD.hero.filter(Boolean), 'hero')}</div></div>
@@ -1043,6 +1238,36 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
         ${AD.gallery.map((g, i) => `<div class="arow" data-g="${i}"><div class="thumb"><img src="${esc(g.image)}" alt=""><button type="button" data-grm="${i}" aria-label="حذف">×</button></div><div style="flex:1;min-width:180px;display:grid;gap:6px"><input data-k="caption" maxlength="80" value="${esc(g.caption)}" placeholder="التعليق"><input data-k="caption_en" maxlength="80" dir="ltr" value="${esc(g.caption_en)}" placeholder="Caption (English)"></div></div>`).join('')}
         <div class="thumbs"><label class="addimg">+ إضافة للمعرض<input type="file" accept="image/*" data-add="gallery"></label></div></div>
       <button class="btn btn-main" type="button" id="aImgSave">حفظ الصور</button>`;
+  }
+  const BST = { 'تم إرسال الإيصال': 'sent', 'مدفوع': 'paid', 'مؤكد': 'paid', 'ملغي': 'off' };
+  function drawBookings() {
+    const L2 = (AD && AD.bookings) || [];
+    const review = L2.filter((b) => b.status === 'تم إرسال الإيصال').length;
+    $('pBk').innerHTML = `<div class="arow"><span class="pill${review ? ' on' : ''}">إيصالات تحتاج مراجعة: ${review}</span><button class="linkbtn" type="button" id="aBkRefresh">تحديث</button></div>
+      <p class="ahelp"><b>صورة الإيصال وحدها ما تثبت التحويل.</b> افتحي تطبيق البنك أو المحفظة وتأكدي إن المبلغ وصل فعلًا ومعه رقم الحجز، وبعدها اضغطي «تأكيد الدفع». العميلة يوصلها إيميل التأكيد تلقائيًا. وإذا ما وصل المبلغ اضغطي «إلغاء». الحجز اللي ما ينرفع له إيصال خلال المهلة يلغى لحاله.</p>` +
+      (L2.length ? L2.map((b) => {
+        const digits = String(b.phone || '').replace(/\D/g, '').replace(/^0/, '966');
+        const wa = digits ? `https://wa.me/${digits}?text=${encodeURIComponent('مرحبًا ' + b.name + '، بخصوص حجزكِ رقم ' + b.id + ' في سوندر.')}` : '';
+        const acts = b.status === 'تم إرسال الإيصال' ? `<button class="btn btn-main" type="button" data-bk="confirm">وصلني المبلغ: تأكيد الدفع</button><button class="btn btn-line" type="button" data-bk="cancel">ما وصل: إلغاء</button>`
+          : b.status === 'بانتظار التحويل' || b.status === 'جديد - بانتظار الدفع' ? `<button class="btn btn-line" type="button" data-bk="cancel">إلغاء</button>`
+          : b.status === 'طلب بانتظار الموافقة' ? `<button class="btn btn-main" type="button" data-bk="approve">موافقة</button><button class="btn btn-line" type="button" data-bk="cancel">رفض</button>` : '';
+        return `<div class="acard" data-bid="${esc(b.id)}"><h4><span>${esc(b.workshop)} <small dir="ltr" style="font:500 13px 'IBM Plex Sans Arabic',sans-serif">${esc(b.id)}</small></span><span class="badge ${BST[b.status] || 'wait'}" style="margin:0">${esc(b.status)}</span></h4>
+          <p class="ahelp" style="color:var(--ink)">${esc([b.date && dateLabel(b.date), b.time, b.people + ' أشخاص', b.total ? b.total + ' ر.س' : '', b.kind].filter(Boolean).join(' · '))}</p>
+          <p class="ahelp">${esc(b.name)} · <bdi dir="ltr">${esc(b.phone)}</bdi>${b.email ? ' · <bdi dir="ltr">' + esc(b.email) + '</bdi>' : ''}${b.org ? ' · ' + esc(b.org) : ''}${b.code ? ' · كود ' + esc(b.code) : ''}</p>
+          ${b.notes ? `<p class="ahelp">ملاحظات: ${esc(b.notes)}</p>` : ''}
+          <div class="arow">${b.receipt ? `<a class="btn btn-line" href="${esc(b.receipt)}" target="_blank" rel="noopener">عرض الإيصال</a>` : ''}${acts}${wa ? `<a class="linkbtn" href="${esc(wa)}" target="_blank" rel="noopener">واتساب</a>` : ''}</div></div>`;
+      }).join('') : '<p class="ahelp">ما فيه حجوزات للحين.</p>');
+  }
+  function drawPay() {
+    const P = AD.pay || {};
+    const f = (k, label, ph, ltr) => `<label class="field">${label}<input data-k="${k}" value="${esc(P[k])}" placeholder="${esc(ph)}"${ltr ? ' dir="ltr"' : ''}></label>`;
+    $('pPay').innerHTML = `<div class="acard" id="aPay"><h4>بيانات التحويل</h4><p class="ahelp">تطلع للعميلة بعد الحجز مع زر نسخ. اللي تتركينه فاضي ما يطلع.</p>
+      <div class="row3">${f('barq', 'رقم برق', '05xxxxxxxx', 1)}${f('stc', 'رقم STC Pay', '05xxxxxxxx', 1)}${f('urpay', 'رقم urpay', '05xxxxxxxx', 1)}</div>
+      <div class="row3">${f('bank', 'اسم البنك', 'مثل: البنك الأهلي')}${f('iban', 'الآيبان', 'SA00 0000 0000 0000 0000 0000', 1)}${f('holder', 'اسم صاحب الحساب', '')}</div>
+      <label class="field">مهلة التحويل (بالدقائق)<input data-k="hold" inputmode="numeric" value="${esc(P.hold || 30)}"></label>
+      <label class="field">سياسة الإلغاء<textarea data-k="policy" maxlength="400" style="min-height:70px">${esc(P.policy)}</textarea></label>
+      <label class="field">سياسة الإلغاء بالإنجليزي<textarea data-k="policy_en" maxlength="400" dir="ltr" style="min-height:70px">${esc(P.policy_en)}</textarea></label>
+      <button class="btn btn-main" type="button" id="aPaySave">حفظ</button></div>`;
   }
   function occCard(o) {
     const nx = o.next ? `<span class="pill${o.next.now && o.enabled && o.percent ? ' on' : ''}">${o.next.now ? 'جارية الآن' : 'القادمة'}: ${esc(dateLabel(o.next.from))} ${o.next.from.slice(0, 4)}${o.next.to !== o.next.from ? ' ← ' + esc(dateLabel(o.next.to)) : ''}</span>` : '';
@@ -1062,7 +1287,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   }
   async function openAdmin() {
     closeAcc(); adm.hidden = false; document.body.style.overflow = 'hidden'; amsg('', 'جاري التحميل…');
-    try { const j = await api({ type: 'admin_data', token }); if (!j.ok) throw new Error(j.error); AD = j; drawAdmin(); amsg('', ''); } catch (err) { amsg('err', aerr(err.message)); }
+    try { const [j, k] = await Promise.all([api({ type: 'admin_data', token }), api({ type: 'admin_bookings', token })]); if (!j.ok) throw new Error(j.error); AD = { ...j, bookings: k.ok ? k.bookings : [] }; drawAdmin(); amsg('', ''); } catch (err) { amsg('err', aerr(err.message)); }
   }
   $('aAdmin').addEventListener('click', openAdmin);
   $('admClose').addEventListener('click', () => { adm.hidden = true; document.body.style.overflow = ''; });
@@ -1074,7 +1299,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     const el = e.target.closest('button'); if (!el) return;
     const card = el.closest('.acard');
     if (el.dataset.rm !== undefined || el.dataset.first !== undefined) {
-      if (card.dataset.ws) { const w0 = AD.workshops.find((w) => w.id === card.dataset.ws); ['price', 'salePrice', 'saleNote', 'saleNote_en'].forEach((k) => { w0[k] = aval(card, `[data-k=${k}]`); }); w0.visible = card.querySelector('[data-k=visible]').checked; }
+      if (card.dataset.ws) { const w0 = AD.workshops.find((w) => w.id === card.dataset.ws); ['price', 'salePrice', 'saleNote', 'saleNote_en', 'age', 'age_en'].forEach((k) => { w0[k] = aval(card, `[data-k=${k}]`); }); w0.visible = card.querySelector('[data-k=visible]').checked; }
       const ws = card.dataset.ws, arr = ws ? AD.workshops.find((w) => w.id === ws).images : AD.hero;
       if (!ws) { const f = AD.hero.filter(Boolean); AD.hero = f; }
       const list3 = ws ? arr : AD.hero, i = +(el.dataset.rm ?? el.dataset.first);
@@ -1083,7 +1308,19 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     } else if (el.dataset.grm !== undefined) { AD.gallery.splice(+el.dataset.grm, 1); drawAdmin(); amsg('', 'اضغطي «حفظ الصور» لتثبيت التغيير.'); }
     else if (el.hasAttribute('data-save-ws')) {
       const w = AD.workshops.find((x) => x.id === card.dataset.ws);
-      await adminCall({ type: 'admin_ws_save', id: w.id, price: aval(card, '[data-k=price]'), salePrice: aval(card, '[data-k=salePrice]'), saleNote: aval(card, '[data-k=saleNote]'), saleNote_en: aval(card, '[data-k=saleNote_en]'), visible: card.querySelector('[data-k=visible]').checked, images: w.images }, 'تم حفظ ' + w.name + '.');
+      await adminCall({ type: 'admin_ws_save', id: w.id, price: aval(card, '[data-k=price]'), salePrice: aval(card, '[data-k=salePrice]'), saleNote: aval(card, '[data-k=saleNote]'), saleNote_en: aval(card, '[data-k=saleNote_en]'), age: aval(card, '[data-k=age]'), age_en: aval(card, '[data-k=age_en]'), visible: card.querySelector('[data-k=visible]').checked, images: w.images }, 'تم حفظ ' + w.name + '.');
+    } else if (el.dataset.bk) {
+      const id = card.dataset.bid, act = el.dataset.bk;
+      if (act === 'confirm' && !confirm('تأكدتِ إن مبلغ الحجز ' + id + ' وصل حسابك فعلًا؟ بيوصل العميلة إيميل تأكيد.')) return;
+      if (act === 'cancel' && !confirm('تلغين الحجز ' + id + '؟ المقعد يرجع متاح.')) return;
+      const notify = act === 'cancel' && card.querySelector('.badge.sent') ? confirm('ترسلين للعميلة إيميل إن التحويل ما وصل وانلغى الحجز؟') : false;
+      await adminCall({ type: 'admin_booking_set', id, action: act, notify }, act === 'confirm' ? 'تم تأكيد الدفع وانرسل إيميل التأكيد للعميلة.' : act === 'approve' ? 'تمت الموافقة.' : 'تم الإلغاء.');
+    } else if (el.id === 'aBkRefresh') {
+      await adminCall({ type: 'admin_bookings' }, 'تم التحديث.');
+    } else if (el.id === 'aPaySave') {
+      const c = $('aPay'), g = (k) => c.querySelector(`[data-k=${k}]`).value.trim(), S = AD.settings || {};
+      await adminCall({ type: 'admin_settings_save', percent: S.percent || 0, label: S.label, label_en: S.label_en, announcement: S.announcement, announcement_en: S.announcement_en,
+        pay: { barq: g('barq'), stc: g('stc'), urpay: g('urpay'), bank: g('bank'), iban: g('iban'), holder: g('holder'), hold: g('hold'), policy: g('policy'), policy_en: g('policy_en') } }, 'تم حفظ بيانات الدفع.');
     } else if (el.id === 'aGenSave') {
       const c = $('aGen'); await adminCall({ type: 'admin_settings_save', percent: aval(c, '[data-k=percent]') || 0, label: aval(c, '[data-k=label]'), label_en: aval(c, '[data-k=label_en]'), announcement: aval(c, '[data-k=announcement]'), announcement_en: aval(c, '[data-k=announcement_en]') });
     } else if (el.hasAttribute('data-save-occ')) {
@@ -1104,13 +1341,30 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     const key2 = inp.dataset.add;
     // احفظي الحقول المكتوبة قبل إعادة الرسم
     adm.querySelectorAll('[data-g]').forEach((r) => { const g = AD.gallery[+r.dataset.g]; if (g) { g.caption = aval(r, '[data-k=caption]'); g.caption_en = aval(r, '[data-k=caption_en]'); } });
-    const wsCard = adm.querySelector(`[data-ws="${CSS.escape(key2)}"]`), keep = wsCard ? ['price', 'salePrice', 'saleNote', 'saleNote_en'].map((k) => aval(wsCard, `[data-k=${k}]`)) : null;
+    const wsCard = adm.querySelector(`[data-ws="${CSS.escape(key2)}"]`), keep = wsCard ? ['price', 'salePrice', 'saleNote', 'saleNote_en', 'age', 'age_en'].map((k) => aval(wsCard, `[data-k=${k}]`)) : null;
     const url = await upload(inp.files[0], key2); if (!url) return;
     if (key2 === 'hero') { AD.hero = AD.hero.filter(Boolean); if (AD.hero.length >= 3) AD.hero.pop(); AD.hero.push(url); }
     else if (key2 === 'gallery') AD.gallery.push({ image: url, caption: '', caption_en: '' });
-    else { const w = AD.workshops.find((x) => x.id === key2); w.images.push(url); if (keep) { [w.price, w.salePrice, w.saleNote, w.saleNote_en] = keep; w.visible = wsCard.querySelector('[data-k=visible]').checked; } }
+    else { const w = AD.workshops.find((x) => x.id === key2); w.images.push(url); if (keep) { [w.price, w.salePrice, w.saleNote, w.saleNote_en, w.age, w.age_en] = keep; w.visible = wsCard.querySelector('[data-k=visible]').checked; } }
     drawAdmin();
   });
+
+  /* ---------- terms & privacy ---------- */
+  const pol = $('pol'); let polLast = null, polTab = 'terms';
+  function drawPol() {
+    const P = D.policies || {}, list = (isEn() && P[polTab + '_en']) || P[polTab] || [];
+    pol.querySelectorAll('[data-pt]').forEach((b) => b.setAttribute('aria-selected', b.dataset.pt === polTab));
+    $('polTitle').textContent = t(polTab === 'terms' ? 'الشروط والأحكام' : 'سياسة الخصوصية');
+    $('polDate').textContent = P.updated ? (isEn() ? 'Last updated: ' : 'آخر تحديث: ') + P.updated : '';
+    $('polBody').innerHTML = list.map((sec) => `<h4>${esc(sec.h)}</h4><ul>${(sec.p || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+  }
+  function openPol(tab) { polTab = tab; polLast = document.activeElement; drawPol(); pol.hidden = false; pol.querySelector('.sheet').scrollTop = 0; setTimeout(() => $('polClose').focus(), 50); }
+  const closePol = () => { pol.hidden = true; if (bk.hidden && adm.hidden && acc.hidden && modal.hidden) document.body.style.overflow = ''; if (polLast) polLast.focus(); };
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-pol]'); if (!a) return; e.preventDefault(); e.stopPropagation(); if (!pol.hidden) return; document.body.style.overflow = 'hidden'; openPol(a.dataset.pol); }, true);
+  pol.querySelectorAll('[data-pt]').forEach((b) => b.addEventListener('click', () => { polTab = b.dataset.pt; drawPol(); }));
+  $('polClose').addEventListener('click', closePol); pol.addEventListener('click', (e) => { if (e.target === pol) closePol(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pol.hidden) { e.stopImmediatePropagation(); closePol(); } }, true);
+  if (/^#(terms|privacy)$/.test(location.hash)) setTimeout(() => { document.body.style.overflow = 'hidden'; openPol(location.hash.slice(1)); }, 300);
 
   /* ---------- forms ---------- */
   const phoneOk = (p) => /^(\+?966|0)?5\d{8}$/.test(p.replace(/[\s-]/g, ''));
@@ -1167,14 +1421,14 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     if (loaded) renderData();
     document.querySelectorAll('.msg').forEach((m) => { if (m.dataset.ar) m.textContent = t(m.dataset.ar); });
     if (cur && !modal.hidden) openWs(cur.id);
-    drawAccBtn(); if (me) drawMe(meBookings);
+    drawAccBtn(); if (me) drawMe(meBookings); if (!pol.hidden) drawPol();
   }
   $('langBtn').addEventListener('click', () => setLang(isEn() ? 'ar' : 'en'));
 
   /* ---------- load ---------- */
   let loaded = false;
   applyStatic(); renderStatic(); drawStars();
-  const go = () => { loaded = true; renderData(); loadMe(); };
+  const go = () => { loaded = true; renderData(); loadMe(); showResume(); };
   drawAccBtn();
   if (!D.api) go();
   else {
@@ -1182,7 +1436,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     const fallback = setTimeout(() => { if (!loaded) go(); }, 6000);
     fetch(D.api).then((r) => r.json()).then((j) => {
       if (!j || !j.ok) throw new Error('bad');
-      ['workshops', 'categories', 'schedule', 'reviews', 'discount', 'announcement', 'announcement_en', 'occasions'].forEach((k) => { if (j[k] !== undefined) D[k] = j[k]; });
+      ['workshops', 'categories', 'schedule', 'reviews', 'discount', 'announcement', 'announcement_en', 'occasions', 'pay', 'policy', 'policy_en'].forEach((k) => { if (j[k] !== undefined) D[k] = j[k]; });
       if (Array.isArray(j.heroImages) && j.heroImages.some(Boolean)) D.hero = { ...(D.hero || {}), images: j.heroImages };
       if (Array.isArray(j.gallery) && j.gallery.length) D.gallery = j.gallery;
       renderStatic();
