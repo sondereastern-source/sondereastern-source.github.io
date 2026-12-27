@@ -11,6 +11,12 @@
 <meta property="og:description" content="ورش فنية وتجارب إبداعية في المنطقة الشرقية. احجزي عبر واتساب.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://sondereastern-source.github.io/">
+<meta property="og:image" content="https://sondereastern-source.github.io/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%237A2E3A%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Georgia,serif%22 font-style=%22italic%22 font-size=%2240%22 fill=%22%23F3ECDD%22 text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap">
@@ -40,6 +46,7 @@ html[dir=ltr] .flip{transform:scaleX(-1)}html[dir=rtl] .tel{text-align:right}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .sess h4,html[lang=en] .intro .text,html[lang=en] .step b,html[lang=en] .rv-avg{font-family:'Cormorant Garamond',serif}
 html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clamp(20px,3.4vw,26px);line-height:1.7}
 .lang{width:auto;padding:0 12px;font-weight:700;font-size:14px}
+.acc-btn{width:auto;min-width:44px;padding:0 10px;gap:6px;display:inline-flex;align-items:center;font-weight:600;font-size:14px}.acc-lab{display:none;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (min-width:600px){.acc-lab{display:inline}}
 @media (min-width:600px){:root{--pad:32px}.sec{padding-block:72px}}
 @media (min-width:1024px){:root{--pad:48px}.sec{padding-block:88px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -69,6 +76,7 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
     <nav class="nav" aria-label="القائمة الرئيسية"><a href="#workshops">الورش</a><a href="#schedule">جدول الشهر</a><a href="#reviews">تجارب العميلات</a><a href="#about">عن سوندر</a><a href="#feedback">اقتراحاتكِ</a><a href="#contact">تواصل</a></nav>
     <div class="top-act">
       <button class="icon-btn lang" id="langBtn" type="button" lang="en">EN</button>
+      <button class="icon-btn acc-btn" id="accBtn" type="button" aria-label="حسابي"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="acc-lab" id="accLab">دخول</span></button>
       <a class="icon-btn" href="#schedule" aria-label="جدول ورش الشهر" title="جدول ورش الشهر"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></a>
       <a class="btn btn-main book wa" href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20z"/></svg>احجزي عبر واتساب</a>
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M10 17h10"/></svg></button>
@@ -395,6 +403,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
       <label class="field">الاسم<input id="bkName" maxlength="60" autocomplete="name"></label>
       <label class="field">رقم الجوال<input id="bkPhone" class="tel" type="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel" maxlength="16"></label>
       <label class="field">ملاحظات (اختياري)<textarea id="bkNotes" maxlength="600" style="min-height:80px"></textarea></label>
+      <div class="field" id="fCode"><label for="bkCode">كود خصم (اختياري)</label><div class="code-row"><input id="bkCode" maxlength="20" autocomplete="off" dir="ltr" class="tel"><button class="btn btn-line" type="button" id="bkCodeBtn">تطبيق</button></div><p class="msg" id="bkCodeMsg" aria-live="polite"></p></div>
       <p class="total" id="bkTotal" aria-live="polite"></p>
       <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website">
       <button class="btn btn-main" type="submit" id="bkSubmit">أكّدي الحجز</button>
@@ -406,6 +415,95 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
       <a class="btn btn-main" id="bkWa" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20z"/></svg>أرسلي التفاصيل على واتساب</a>
       <button class="btn btn-line" id="bkOk" type="button">تم</button>
     </div>
+  </div>
+</div>
+
+<style>
+.accv{display:grid;gap:12px;margin-top:6px}
+.code-in{font-size:28px!important;letter-spacing:.4em;text-align:center;direction:ltr}
+.mybk{display:grid;gap:10px}
+.mybk .it{border:1px solid var(--beige);border-radius:var(--r);padding:12px 14px;background:var(--paper)}
+.mybk h4{margin:0;font:700 19px/1.4 'Amiri',serif}html[lang=en] .mybk h4{font-family:'Cormorant Garamond',serif}
+.mybk .meta{font-size:14px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:6px}
+.badge.paid{background:#E2E8D2;color:#3F4524}.badge.wait{background:#F6E6BF;color:#5B4513}.badge.off{background:#EEE3E3;color:#6B4F55}
+@media (min-width:600px){.accv .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.code-row{display:flex;gap:8px}.code-row input{flex:1;min-width:0}.code-row .btn{flex:none}
+.linkbtn{background:none;border:0;padding:0;color:var(--wine);font-weight:600;cursor:pointer;text-decoration:underline;min-height:44px}
+</style>
+<div class="modal" id="acc" hidden role="dialog" aria-modal="true" aria-labelledby="accTitle">
+  <div class="sheet">
+    <button class="x" id="accClose" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <form class="accv" id="vEmail" novalidate>
+      <h3 id="accTitle" style="margin:0">حسابكِ في سوندر</h3>
+      <p class="sub">سجّلي دخولكِ بإيميلكِ، وتشوفين حجوزاتكِ وحالة الدفع، وتنحفظ بياناتكِ للحجز القادم. التسجيل اختياري.</p>
+      <label class="field">الإيميل<input id="aEmail" type="email" inputmode="email" dir="ltr" autocomplete="email" maxlength="120" class="tel" placeholder="name@example.com"></label>
+      <button class="btn btn-main" type="submit">أرسلي رمز الدخول</button>
+      <p class="sub" style="font-size:13px">نستخدم إيميلكِ لتسجيل الدخول وتفاصيل الحجز فقط.</p>
+      <p class="msg" id="aMsg1" aria-live="polite"></p>
+    </form>
+    <form class="accv" id="vCode" novalidate hidden>
+      <h3 style="margin:0">اكتبي الرمز</h3>
+      <p class="sub"><span>أرسلنا رمزًا من 6 أرقام إلى</span> <bdi id="aEmailShow" dir="ltr"></bdi>. <span>إذا ما لقيتيه، شوفي مجلد الرسائل غير المرغوبة.</span></p>
+      <label class="field">رمز الدخول<input id="aCode" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"></label>
+      <button class="btn btn-main" type="submit">دخول</button>
+      <button class="linkbtn" type="button" id="aBack">تغيير الإيميل أو إرسال رمز جديد</button>
+      <p class="msg" id="aMsg2" aria-live="polite"></p>
+    </form>
+    <div class="accv" id="vAcc" hidden>
+      <h3 style="margin:0">حسابي</h3>
+      <p class="sub"><bdi id="aWho" dir="ltr"></bdi></p>
+      <form class="accv" id="vProf" novalidate>
+        <div class="two"><label class="field">الاسم<input id="pName" maxlength="60" autocomplete="name"></label><label class="field">رقم الجوال<input id="pPhone" class="tel" type="tel" inputmode="tel" dir="ltr" maxlength="16" placeholder="05xxxxxxxx" autocomplete="tel"></label></div>
+        <button class="btn btn-line" type="submit">حفظ بياناتي</button>
+        <p class="msg" id="aMsg3" aria-live="polite"></p>
+      </form>
+      <h3 style="margin:8px 0 0;font-size:22px">حجوزاتي</h3>
+      <div class="mybk" id="myBk"></div>
+      <button class="btn btn-main" type="button" id="aAdmin" hidden>لوحة التحكم</button>
+      <button class="linkbtn" type="button" id="aOut">تسجيل الخروج</button>
+    </div>
+  </div>
+</div>
+
+<style>
+#adm .sheet{max-width:880px}
+.atabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 14px;padding-bottom:2px}
+.atabs button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--beige);background:var(--paper);color:var(--ink);font:600 14px/1 inherit;cursor:pointer}
+.atabs button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+.apane{display:grid;gap:12px}
+.acard{border:1px solid var(--beige);border-radius:var(--r);padding:14px;background:var(--paper);display:grid;gap:10px}
+.acard h4{margin:0;font:700 19px/1.4 'Amiri',serif;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.acard .row3{display:grid;gap:10px}@media (min-width:600px){.acard .row3{grid-template-columns:repeat(3,minmax(0,1fr))}.acard .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumb{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;background:var(--beige);border:2px solid transparent}
+.thumb.first{border-color:var(--wine)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:3px;inset-inline-end:3px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(74,39,48,.85);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.thumb .mk{inset-inline-end:auto;inset-inline-start:3px;font-size:12px}
+.addimg{width:84px;height:84px;border-radius:10px;border:1.5px dashed var(--wine);display:grid;place-items:center;color:var(--wine);font-weight:700;cursor:pointer;text-align:center;font-size:13px;padding:4px}
+.addimg input{position:absolute;width:1px;height:1px;opacity:0}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--wine)}
+.pill{font:600 13px/1.3 'IBM Plex Sans Arabic',sans-serif;padding:5px 10px;border-radius:999px;background:var(--beige);color:var(--ink)}.pill.on{background:#E2E8D2;color:#3F4524}
+.ahelp{font-size:13px;color:var(--muted);margin:0}
+.arow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+<div class="modal" id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="admTitle" dir="rtl" lang="ar">
+  <div class="sheet">
+    <button class="x" id="admClose" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3 id="admTitle" style="margin:0">لوحة التحكم</h3>
+    <p class="ahelp">التغييرات تظهر في الموقع خلال ثوانٍ بعد الحفظ. حدّثي الصفحة لتشوفينها.</p>
+    <div class="atabs" role="tablist">
+      <button type="button" role="tab" data-pane="pWs" aria-selected="true">الورش والأسعار</button>
+      <button type="button" role="tab" data-pane="pDisc" aria-selected="false">الخصومات والمناسبات</button>
+      <button type="button" role="tab" data-pane="pCodes" aria-selected="false">أكواد الخصم</button>
+      <button type="button" role="tab" data-pane="pImg" aria-selected="false">صور الموقع</button>
+    </div>
+    <p class="msg" id="admMsg" aria-live="polite"></p>
+    <div class="apane" id="pWs"></div>
+    <div class="apane" id="pDisc" hidden></div>
+    <div class="apane" id="pCodes" hidden></div>
+    <div class="apane" id="pImg" hidden></div>
   </div>
 </div>
 
@@ -461,7 +559,17 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     'تم تسجيلكِ، بيوصلكِ جديدنا أول بأول.': 'You are signed up. Our news will reach you first.', 'اكتبي رسالتكِ أولًا.': 'Please write your message first.',
     'رقم الجوال غير صحيح، أو اتركيه فارغًا.': 'The mobile number is not valid. Fix it or leave it empty.', 'وصلتنا رسالتكِ، شكرًا لأنكِ تساعدينا نصير أحسن.': 'We received your message. Thank you for helping us improve.',
     'اكتبي تجربتكِ بكلمتين على الأقل.': 'Please write a few words about your experience.',
-    'احجزي مقعدكِ': 'Book your seat', 'من 1 إلى 6': '1 to 6 people', 'مجموعة من 7 إلى 15': 'Group of 7 to 15', 'شركات وجهات': 'Companies & organizations',
+    'احجزي مقعدكِ': 'Book your seat',
+    'حسابي': 'My account', 'كود خصم (اختياري)': 'Discount code (optional)', 'تطبيق': 'Apply', 'الكود غير صالح أو انتهى.': 'This code is not valid or has expired.', 'تم تطبيق الكود. يُحسب أفضل سعر لكِ تلقائيًا.': 'Code applied. You automatically get the best price.', 'دخول': 'Sign in', 'تسجيل الدخول': 'Sign in', 'حسابكِ في سوندر': 'Your SONDER account',
+    'سجّلي دخولكِ بإيميلكِ، وتشوفين حجوزاتكِ وحالة الدفع، وتنحفظ بياناتكِ للحجز القادم. التسجيل اختياري.': 'Sign in with your email to see your bookings and payment status, and save your details for next time. Signing in is optional.',
+    'الإيميل': 'Email', 'أرسلي رمز الدخول': 'Send sign-in code', 'نستخدم إيميلكِ لتسجيل الدخول وتفاصيل الحجز فقط.': 'We use your email only for signing in and booking details.',
+    'اكتبي الرمز': 'Enter the code', 'أرسلنا رمزًا من 6 أرقام إلى': 'We sent a 6-digit code to', 'إذا ما لقيتيه، شوفي مجلد الرسائل غير المرغوبة.': 'If you cannot find it, check your spam folder.',
+    'رمز الدخول': 'Sign-in code', 'تغيير الإيميل أو إرسال رمز جديد': 'Change email or send a new code', 'حفظ بياناتي': 'Save my details', 'حجوزاتي': 'My bookings', 'تسجيل الخروج': 'Sign out',
+    'الدفع موثّق ✓': 'Payment confirmed ✓', 'ما عندكِ حجوزات للحين.': 'You have no bookings yet.', 'اكتبي إيميل صحيح.': 'Please enter a valid email.',
+    'طلبتي رموز كثيرة. انتظري 10 دقائق وجربي مرة ثانية.': 'Too many codes requested. Please wait 10 minutes and try again.', 'الرمز 6 أرقام.': 'The code has 6 digits.', 'جاري التحقق…': 'Checking…',
+    'الرمز غير صحيح.': 'That code is not correct.', 'انتهت صلاحية الرمز. اطلبي رمزًا جديدًا.': 'The code has expired. Please request a new one.',
+    'أكملي اسمكِ ورقم جوالكِ عشان يتعبّى الحجز تلقائيًا.': 'Add your name and mobile number so your bookings fill in automatically.', 'انحفظت بياناتكِ.': 'Your details are saved.',
+    'انتهت الجلسة. سجّلي دخولكِ من جديد.': 'Your session ended. Please sign in again.', 'من 1 إلى 6': '1 to 6 people', 'مجموعة من 7 إلى 15': 'Group of 7 to 15', 'شركات وجهات': 'Companies & organizations',
     'الموعد': 'Date', 'التاريخ المفضل (اختياري)': 'Preferred date (optional)', 'عدد الأشخاص': 'Number of people', 'العدد التقريبي': 'Approximate number',
     'اسم الشركة أو الجهة': 'Company or organization name', 'الاسم': 'Name', 'ملاحظات (اختياري)': 'Notes (optional)', 'أكّدي الحجز': 'Confirm booking', 'أرسلي الطلب': 'Send request',
     'أرسلي التفاصيل على واتساب': 'Send the details on WhatsApp', 'تم': 'Done', 'احجزي هذه الورشة': 'Book this workshop', 'نوع الحجز': 'Booking type', 'الإجمالي': 'Total',
@@ -489,7 +597,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   /* remember the Arabic text of the page's fixed parts, so they can be swapped */
   const STAT = [];
   (function capture() {
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement.closest('script,style,svg') || !/[\u0600-\u06FF]/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement.closest('script,style,svg,#adm') || !/[\u0600-\u06FF]/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
     let n; while ((n = w.nextNode())) { const v = n.nodeValue, m = v.match(/^(\s*)([\s\S]*?)(\s*)$/); STAT.push({ n, a: m[1], ar: m[2], z: m[3] }); }
     document.querySelectorAll('[placeholder],[aria-label],[title]').forEach((el) => ['placeholder', 'aria-label', 'title'].forEach((k) => { const v = el.getAttribute(k); if (v && /[\u0600-\u06FF]/.test(v)) STAT.push({ el, k, ar: v }); }));
   })();
@@ -551,12 +659,18 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   const catOf = (id) => cats.find((c) => c.id === id);
   const catName = (id) => L(catOf(id), 'name');
   const wsById = (id) => list.find((w) => w.id === id);
-  const priceOf = (w) => {
+  // أفضل سعر: سعر الورشة بعد الخصم، الخصم العام، خصم المناسبة، أو كود الخصم — الأقل يفوز
+  let codeInfo = null;
+  const pctNote = (lab, pct) => isEn() ? `${lab ? lab + ': ' : ''}${pct}% off` : `${lab ? 'خصم ' + lab : 'خصم'} ${pct}٪`;
+  const priceOf = (w, withCode) => {
     const p = Number(w.price) || 0; if (!p) return null;
-    const d = D.discount || {}, pct = Number(d.percent) || 0;
-    let sale = Number(w.salePrice) || 0, note = L(w, 'saleNote');
-    if (!sale && pct > 0) { sale = Math.round(p * (100 - pct) / 100); const lab = L(d, 'label'); note = note || (isEn() ? `${lab ? lab + ' ' : ''}${pct}% off` : (lab ? `${lab} ${pct}٪` : `خصم ${pct}٪`)); }
-    return sale && sale < p ? { now: sale, was: p, note } : { now: p };
+    const off = (pct) => Math.round(p * (100 - pct) / 100), c = [];
+    const sale = Number(w.salePrice) || 0; if (sale > 0 && sale < p) c.push({ now: sale, note: L(w, 'saleNote') });
+    const d = D.discount || {}, pct = Number(d.percent) || 0; if (pct > 0 && pct < 100) c.push({ now: off(pct), note: pctNote(L(d, 'label'), pct) });
+    (D.occasions || []).filter((o) => !(o.workshops || []).length || o.workshops.includes(w.id)).forEach((o) => { if (o.percent > 0 && o.percent < 100) c.push({ now: off(o.percent), note: pctNote(L(o, 'name'), o.percent) }); });
+    if (withCode && codeInfo) c.push({ now: off(codeInfo.percent), note: (isEn() ? 'Code ' : 'كود ') + codeInfo.code + ` −${codeInfo.percent}${isEn() ? '%' : '٪'}` });
+    const best = c.sort((a, b) => a.now - b.now)[0];
+    return best && best.now < p ? { now: best.now, was: p, note: best.note } : { now: p };
   };
   const priceHTML = (w) => { const p = priceOf(w); if (!p) return ''; return `<div class="price"><span class="now">${p.now} ${SAR()}</span>${p.was ? `<del>${p.was} ${SAR()}</del>` : ''}${p.note ? `<span class="note">${esc(p.note)}</span>` : ''}</div>`; };
   const ratingOf = (id) => { const r = reviews.filter((x) => x.workshop === id && x.rating); return r.length ? { avg: r.reduce((a, b) => a + b.rating, 0) / r.length, n: r.length } : null; };
@@ -593,7 +707,9 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     cats = D.categories || [];
     sched = (D.schedule || []).filter((s) => s.date).map((s) => { const cap = Number(s.capacity) || 6; const left = s.left !== undefined && s.left !== '' ? Number(s.left) : (s.seats !== undefined && s.seats !== '' ? Number(s.seats) : cap); return { ...s, capacity: cap, left: Math.max(0, left) }; }).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     reviews = (D.reviews || []).filter((r) => r.comment || r.rating);
-    const ann = $('ann'), at = L(D, 'announcement'); ann.textContent = at; ann.hidden = !at;
+    const oc = (D.occasions || []).slice().sort((a, b) => b.percent - a.percent)[0];
+    const auto = oc ? (isEn() ? `${L(oc, 'name')}: ${oc.percent}% off${(oc.workshops || []).length ? ' selected workshops' : ' all workshops'}${oc.until ? ' until ' + dateLabel(oc.until) : ''}` : `بمناسبة ${oc.name}: خصم ${oc.percent}٪ على ${(oc.workshops || []).length ? 'ورش مختارة' : 'كل الورش'}${oc.until ? ' حتى ' + dateLabel(oc.until) : ''}`) : '';
+    const ann = $('ann'), at = L(D, 'announcement') || auto; ann.textContent = at; ann.hidden = !at;
     drawChips(); drawGrid(); if (vy === undefined) calInit(); else drawCal(); drawReviews(); fillWsSelect();
   }
 
@@ -733,15 +849,18 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
       $('bkSubmit').disabled = false;
     } else { $('bkSubmit').disabled = false; }
     $('bkSubmit').textContent = t(kind === 'single' ? 'أكّدي الحجز' : 'أرسلي الطلب');
-    const p = w && kind !== 'company' ? priceOf(w) : null, n = +$('bkPeople').value || 0;
-    $('bkTotal').innerHTML = p && n ? `${t('الإجمالي')}: ${p.now * n} ${SAR()} <small>(${p.now} × ${n})</small>` : '';
+    const p = w && kind !== 'company' ? priceOf(w, true) : null, n = +$('bkPeople').value || 0;
+    $('bkTotal').innerHTML = p && n ? `${t('الإجمالي')}: ${p.now * n} ${SAR()} <small>(${p.now} × ${n})</small>${p.note ? `<br><small>${esc(p.note)}</small>` : ''}` : '';
+    $('fCode').hidden = kind === 'company' || !D.api;
   }
   function openBook(id, key) {
     $('bkWs').innerHTML = list.map((w) => `<option value="${esc(w.id)}">${esc(L(w, 'name'))}</option>`).join('');
     if (id && wsById(id)) $('bkWs').value = id;
     document.querySelector('[name=bkKind][value=single]').checked = true;
     $('bkForm').hidden = false; $('bkDone').hidden = true; $('bkMsg').textContent = ''; $('bkMsg').dataset.ar = '';
+    codeInfo = null; $('bkCode').value = ''; $('bkCodeMsg').textContent = '';
     bkFill(key);
+    if (me) { if (!$('bkName').value) $('bkName').value = me.name || ''; if (!$('bkPhone').value) $('bkPhone').value = me.phone || ''; }
     bkLast = document.activeElement; bk.hidden = false; document.body.style.overflow = 'hidden'; $('bkClose').focus();
   }
   const closeBook = () => { bk.hidden = true; document.body.style.overflow = ''; if (bkLast) bkLast.focus(); };
@@ -775,21 +894,222 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     if (kind === 'single') { [date, time] = ($('bkSess').value || '|').split('|'); if (!date) return; }
     else date = $('bkDate').value || '';
     const people = kind === 'company' ? Math.max(1, +$('bkCount').value || 0) : +$('bkPeople').value;
-    bkSaved = { type: 'booking', kind, workshop: $('bkWs').value, date, time, people, name, phone, org: $('bkOrg').value.trim(), notes: $('bkNotes').value.trim(), website: hp(e.target) };
+    bkSaved = { type: 'booking', code: codeInfo ? codeInfo.code : '', kind, workshop: $('bkWs').value, date, time, people, name, phone, org: $('bkOrg').value.trim(), notes: $('bkNotes').value.trim(), website: hp(e.target) };
     if (!D.api) { bkDone(false); return; }
     $('bkSubmit').disabled = true;
     say(m, '', 'جاري الإرسال…');
     try {
-      const r = await fetch(D.api, { method: 'POST', body: JSON.stringify({ ...bkSaved, lang }) });
+      const r = await fetch(D.api, { method: 'POST', body: JSON.stringify({ ...bkSaved, lang, token }) });
       const j = await r.json();
       if (!j.ok) {
         if (j.error === 'full') { const s = sched.find((x) => x.workshop === bkSaved.workshop && x.date === date && x.time === time); if (s) s.left = j.left || 0; drawCal(); bkFill(); say(m, 'err', isEn() ? `Only ${j.left || 0} seats are left for this date.` : `المقاعد المتبقية لهذا الموعد: ${j.left || 0}`); return; }
         throw new Error(j.error || 'x');
       }
       if (kind === 'single') { const s = sched.find((x) => x.workshop === bkSaved.workshop && x.date === date && x.time === time); if (s) s.left = Math.max(0, s.left - people); drawCal(); }
-      e.target.reset(); bkDone(true);
+      e.target.reset(); bkDone(true); if (token) loadMe();
     } catch (err) { say(m, 'err', err.message === 'phone' ? 'تأكدي من رقم الجوال.' : 'ما وصلت الرسالة، جرّبي مرة ثانية أو راسلينا على واتساب.'); }
     finally { $('bkSubmit').disabled = false; }
+  });
+
+  /* ---------- discount code ---------- */
+  $('bkCodeBtn').addEventListener('click', async () => {
+    const m = $('bkCodeMsg'), code = $('bkCode').value.trim();
+    if (!code) { codeInfo = null; m.textContent = ''; bkFill(); return; }
+    say(m, '', 'جاري التحقق…');
+    try { const r = await fetch(D.api, { method: 'POST', body: JSON.stringify({ type: 'code_check', code }) }); const j = await r.json();
+      if (!j.ok) { codeInfo = null; say(m, 'err', 'الكود غير صالح أو انتهى.'); } else { codeInfo = { code: j.code, percent: j.percent }; say(m, 'ok', 'تم تطبيق الكود. يُحسب أفضل سعر لكِ تلقائيًا.'); }
+    } catch (_) { say(m, 'err', 'ما وصلت الرسالة، جرّبي مرة ثانية أو راسلينا على واتساب.'); }
+    bkFill();
+  });
+
+  /* ---------- customer accounts ---------- */
+  const acc = $('acc'); let accLast = null, me = null, token = '', pendingEmail = '';
+  try { token = localStorage.getItem('sonder_token') || ''; } catch (_) {}
+  const api = async (data) => { const r = await fetch(D.api, { method: 'POST', body: JSON.stringify({ ...data, lang }) }); return r.json(); };
+  const STATUS_EN = { 'جديد - بانتظار الدفع': 'New, awaiting payment', 'طلب بانتظار الموافقة': 'Request awaiting approval', 'مؤكد': 'Confirmed', 'مدفوع': 'Paid', 'ملغي': 'Cancelled' };
+  const KIND_EN = { 'فردي': 'Individual', 'مجموعة': 'Group', 'شركة أو جهة': 'Company' };
+  const accView = (v) => { ['vEmail', 'vCode', 'vAcc'].forEach((x) => { $(x).hidden = x !== v; }); };
+  function drawAccBtn() { const n = me && (me.name || me.email); $('accLab').textContent = n ? String(n).split(/[\s@]/)[0] : t('دخول'); $('accBtn').setAttribute('aria-label', t(me ? 'حسابي' : 'تسجيل الدخول')); }
+  function drawMe(bookings) {
+    if (!me) return;
+    $('aAdmin').hidden = !isAdm;
+    $('aWho').textContent = me.email; $('pName').value = me.name || ''; $('pPhone').value = me.phone || '';
+    $('myBk').innerHTML = (bookings || []).length ? bookings.map((b) => {
+      const w = wsById(b.workshop), name = w ? L(w, 'name') : b.workshopName;
+      const st = isEn() ? (STATUS_EN[b.status] || b.status) : b.status;
+      const badge = b.paid ? `<span class="badge paid">${t('الدفع موثّق ✓')}</span>` : b.status === 'ملغي' ? `<span class="badge off">${esc(st)}</span>` : `<span class="badge wait">${esc(st)}</span>`;
+      const meta = [b.date ? dateLabel(b.date) : '', tm(b.time), (isEn() ? `${b.people} ${+b.people === 1 ? "person" : "people"}` : `${b.people} ${+b.people === 1 ? 'شخص' : 'أشخاص'}`), b.total ? `${b.total} ${SAR()}` : '', isEn() ? (KIND_EN[b.kind] || b.kind) : b.kind].filter(Boolean).map(esc).join(' · ');
+      return `<div class="it"><h4>${esc(name)}</h4><div class="meta">${meta}</div>${badge}</div>`;
+    }).join('') : `<p class="sub">${t('ما عندكِ حجوزات للحين.')}</p>`;
+  }
+  async function loadMe() {
+    if (!D.api || !token) return;
+    try { const j = await api({ type: 'me', token }); if (j.ok) { me = j.profile; meBookings = j.bookings; isAdm = !!j.admin; drawMe(j.bookings); } else if (j.error === 'auth') { token = ''; me = null; try { localStorage.removeItem('sonder_token'); } catch (_) {} } } catch (_) {}
+    drawAccBtn();
+  }
+  let meBookings = [];
+  function openAcc() {
+    accLast = document.activeElement; acc.hidden = false; document.body.style.overflow = 'hidden';
+    ['aMsg1', 'aMsg2', 'aMsg3'].forEach((i) => { $(i).textContent = ''; $(i).dataset.ar = ''; });
+    if (me) { accView('vAcc'); drawMe(meBookings); } else { accView('vEmail'); setTimeout(() => $('aEmail').focus(), 50); }
+    if (!D.api) say($('aMsg1'), 'err', 'هذا النموذج يعمل بعد ربط الموقع بجدول التحكم.');
+  }
+  const closeAcc = () => { acc.hidden = true; document.body.style.overflow = ''; if (accLast) accLast.focus(); };
+  $('accBtn').addEventListener('click', openAcc); $('accClose').addEventListener('click', closeAcc);
+  acc.addEventListener('click', (e) => { if (e.target === acc) closeAcc(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !acc.hidden) closeAcc(); });
+  $('vEmail').addEventListener('submit', async (e) => {
+    e.preventDefault(); const m = $('aMsg1'), email = $('aEmail').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { say(m, 'err', 'اكتبي إيميل صحيح.'); return; }
+    if (!D.api) { say(m, 'err', 'هذا النموذج يعمل بعد ربط الموقع بجدول التحكم.'); return; }
+    say(m, '', 'جاري الإرسال…');
+    try { const j = await api({ type: 'otp_send', email }); if (!j.ok) throw new Error(j.error);
+      pendingEmail = email; $('aEmailShow').textContent = email; $('aCode').value = ''; accView('vCode'); $('aMsg2').textContent = ''; setTimeout(() => $('aCode').focus(), 50);
+    } catch (err) { say(m, 'err', err.message === 'wait' ? 'طلبتي رموز كثيرة. انتظري 10 دقائق وجربي مرة ثانية.' : err.message === 'email' ? 'اكتبي إيميل صحيح.' : 'ما وصلت الرسالة، جرّبي مرة ثانية أو راسلينا على واتساب.'); }
+  });
+  $('aBack').addEventListener('click', () => { accView('vEmail'); $('aMsg1').textContent = ''; });
+  $('aCode').addEventListener('input', () => { $('aCode').value = $('aCode').value.replace(/\D/g, '').slice(0, 6); if ($('aCode').value.length === 6) $('vCode').requestSubmit(); });
+  $('vCode').addEventListener('submit', async (e) => {
+    e.preventDefault(); const m = $('aMsg2'), code = $('aCode').value;
+    if (code.length !== 6) { say(m, 'err', 'الرمز 6 أرقام.'); return; }
+    say(m, '', 'جاري التحقق…');
+    try { const j = await api({ type: 'otp_verify', email: pendingEmail, code }); if (!j.ok) throw new Error(j.error);
+      token = j.token; me = j.profile; meBookings = j.bookings; isAdm = !!j.admin; try { localStorage.setItem('sonder_token', token); } catch (_) {}
+      drawAccBtn(); drawMe(j.bookings); accView('vAcc');
+      if (!me.name || !me.phone) say($('aMsg3'), 'ok', 'أكملي اسمكِ ورقم جوالكِ عشان يتعبّى الحجز تلقائيًا.');
+    } catch (err) { say(m, 'err', err.message === 'code' ? 'الرمز غير صحيح.' : err.message === 'expired' ? 'انتهت صلاحية الرمز. اطلبي رمزًا جديدًا.' : 'ما وصلت الرسالة، جرّبي مرة ثانية أو راسلينا على واتساب.'); }
+  });
+  $('vProf').addEventListener('submit', async (e) => {
+    e.preventDefault(); const m = $('aMsg3'), phone = $('pPhone').value.trim();
+    if (phone && !phoneOk(phone)) { say(m, 'err', 'رقم الجوال غير صحيح، أو اتركيه فارغًا.'); return; }
+    try { const j = await api({ type: 'profile', token, name: $('pName').value.trim(), phone }); if (!j.ok) throw new Error(j.error); me = j.profile; drawAccBtn(); say(m, 'ok', 'انحفظت بياناتكِ.'); }
+    catch (err) { say(m, 'err', err.message === 'auth' ? 'انتهت الجلسة. سجّلي دخولكِ من جديد.' : 'ما وصلت الرسالة، جرّبي مرة ثانية أو راسلينا على واتساب.'); }
+  });
+  $('aOut').addEventListener('click', async () => { try { if (D.api && token) await api({ type: 'logout', token }); } catch (_) {} token = ''; me = null; meBookings = []; isAdm = false; try { localStorage.removeItem('sonder_token'); } catch (_) {} drawAccBtn(); accView('vEmail'); });
+
+  /* ---------- admin panel ---------- */
+  let isAdm = false, AD = null; const adm = $('adm');
+  const amsg = (cls, m) => { const el = $('admMsg'); el.className = 'msg' + (cls ? ' ' + cls : ''); el.textContent = m; };
+  const AERR = { auth: 'انتهت الجلسة أو هذا الإيميل غير مسجل كأدمن.', number: 'تأكدي من الأرقام.', sale: 'السعر بعد الخصم لازم يكون أقل من السعر.', url: 'رابط صورة غير صحيح.', date: 'اكتبي التاريخ بصيغة شهر-يوم مثل 09-23.', name: 'اكتبي الاسم.', exists: 'الكود موجود من قبل.', changed: 'الجدول تغيّر، أعيدي فتح اللوحة.', image: 'الصورة كبيرة أو غير مدعومة.' };
+  const aerr = (e) => AERR[e] || 'ما وصلت الرسالة، جرّبي مرة ثانية.';
+  const aval = (el, sel) => el.querySelector(sel).value.trim();
+  async function adminCall(data, okMsg) {
+    amsg('', 'جاري الحفظ…');
+    try { const j = await api({ ...data, token }); if (!j.ok) throw new Error(j.error); if (j.workshops || j.occasions) { AD = { ...AD, ...j }; drawAdmin(); } amsg('ok', okMsg || 'تم الحفظ.'); return j; }
+    catch (err) { amsg('err', aerr(err.message)); return null; }
+  }
+  async function shrink(file) {
+    if (!/^image\//.test(file.type) || file.size > 25e6) throw new Error('image');
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82).split(',')[1];
+  }
+  async function upload(file, name) {
+    amsg('', 'جاري رفع الصورة…');
+    try { const data = await shrink(file); const j = await api({ type: 'admin_upload', token, name, data }); if (!j.ok) throw new Error(j.error); amsg('ok', 'انرفعت الصورة. لا تنسين تضغطين «حفظ».'); return j.url; }
+    catch (err) { amsg('err', aerr(err.message)); return null; }
+  }
+  const thumbs = (imgs, key) => imgs.map((u, i) => `<div class="thumb${i === 0 ? ' first' : ''}"><img src="${esc(u)}" alt="" loading="lazy"><button type="button" data-rm="${i}" aria-label="حذف الصورة">×</button>${i ? `<button type="button" class="mk" data-first="${i}" aria-label="اجعليها الأولى">★</button>` : ''}</div>`).join('') + `<label class="addimg">+ إضافة صورة<input type="file" accept="image/*" data-add="${esc(key)}"></label>`;
+  const opt = (v, cur) => `<option${v === cur ? ' selected' : ''}>${v}</option>`;
+  function drawAdmin() {
+    if (!AD) return;
+    $('pWs').innerHTML = `<p class="ahelp">الصورة الأولى (بإطار عنابي) هي اللي تظهر على البطاقة. ★ تخلي الصورة الأولى.</p>` + AD.workshops.map((w) => `
+      <div class="acard" data-ws="${esc(w.id)}"><h4>${esc(w.name)} <label class="chk"><input type="checkbox" data-k="visible"${w.visible ? ' checked' : ''}>ظاهرة في الموقع</label></h4>
+        <div class="row3"><label class="field">السعر (ر.س)<input data-k="price" inputmode="decimal" value="${esc(w.price)}" placeholder="فارغ = بدون سعر"></label>
+        <label class="field">السعر بعد الخصم<input data-k="salePrice" inputmode="decimal" value="${esc(w.salePrice)}" placeholder="اختياري"></label>
+        <label class="field">ملاحظة الخصم<input data-k="saleNote" maxlength="80" value="${esc(w.saleNote)}" placeholder="مثل: سعر خاص لأول 6 عميلات"></label></div>
+        <label class="field">ملاحظة الخصم بالإنجليزي (اختياري)<input data-k="saleNote_en" maxlength="80" dir="ltr" value="${esc(w.saleNote_en)}"></label>
+        <div class="thumbs">${thumbs(w.images, w.id)}</div>
+        <button class="btn btn-main" type="button" data-save-ws>حفظ ${esc(w.name)}</button></div>`).join('');
+    const S = AD.settings || {};
+    $('pDisc').innerHTML = `
+      <div class="acard" id="aGen"><h4>خصم عام على كل الورش</h4>
+        <div class="row3"><label class="field">النسبة ٪<input data-k="percent" inputmode="numeric" value="${esc(S.percent || '')}" placeholder="0 = متوقف"></label>
+        <label class="field">اسم الخصم<input data-k="label" maxlength="60" value="${esc(S.label)}" placeholder="مثل: الافتتاح"></label>
+        <label class="field">الاسم بالإنجليزي<input data-k="label_en" maxlength="60" dir="ltr" value="${esc(S.label_en)}"></label></div>
+        <div class="row2"><label class="field">شريط الإعلان أعلى الموقع<input data-k="announcement" maxlength="160" value="${esc(S.announcement)}" placeholder="فارغ = يظهر إعلان المناسبة تلقائيًا"></label>
+        <label class="field">شريط الإعلان بالإنجليزي<input data-k="announcement_en" maxlength="160" dir="ltr" value="${esc(S.announcement_en)}"></label></div>
+        <button class="btn btn-main" type="button" id="aGenSave">حفظ</button></div>
+      <h3 style="margin:10px 0 0;font-size:22px">المناسبات السنوية</h3>
+      <p class="ahelp">يتفعّل الخصم تلقائيًا كل سنة في أيام المناسبة، والهجري يتحرك مع تقويم أم القرى. إذا اجتمع أكثر من خصم، تحصل العميلة على الأفضل لها فقط. اتركي «الورش» فارغة لتشمل كل الورش، أو اكتبي معرفاتها مثل: lamp, felt</p>
+      ${AD.occasions.map((o) => occCard(o)).join('')}
+      ${occCard({ row: 0, name: '', name_en: '', cal: 'ميلادي', from: '', to: '', percent: '', workshops: [], enabled: true })}`;
+    $('pCodes').innerHTML = `<p class="ahelp">أعطي الكود لعميلة أو انشريه، وتكتبه عند الحجز. الحد الأقصى فارغ = بدون حد.</p>` + AD.codes.map((c) => codeCard(c)).join('') + codeCard({ row: 0, code: '', percent: '', expires: '', max: '', used: 0, enabled: true });
+    $('pImg').innerHTML = `
+      <div class="acard" data-img="hero"><h4>صور الواجهة (3 صور)</h4><p class="ahelp">بالترتيب: الكبيرة، ثم الوسطى، ثم الأخيرة.</p><div class="thumbs">${thumbs(AD.hero.filter(Boolean), 'hero')}</div></div>
+      <div class="acard" data-img="gallery"><h4>معرض الأعمال</h4>
+        ${AD.gallery.map((g, i) => `<div class="arow" data-g="${i}"><div class="thumb"><img src="${esc(g.image)}" alt=""><button type="button" data-grm="${i}" aria-label="حذف">×</button></div><div style="flex:1;min-width:180px;display:grid;gap:6px"><input data-k="caption" maxlength="80" value="${esc(g.caption)}" placeholder="التعليق"><input data-k="caption_en" maxlength="80" dir="ltr" value="${esc(g.caption_en)}" placeholder="Caption (English)"></div></div>`).join('')}
+        <div class="thumbs"><label class="addimg">+ إضافة للمعرض<input type="file" accept="image/*" data-add="gallery"></label></div></div>
+      <button class="btn btn-main" type="button" id="aImgSave">حفظ الصور</button>`;
+  }
+  function occCard(o) {
+    const nx = o.next ? `<span class="pill${o.next.now && o.enabled && o.percent ? ' on' : ''}">${o.next.now ? 'جارية الآن' : 'القادمة'}: ${esc(dateLabel(o.next.from))} ${o.next.from.slice(0, 4)}${o.next.to !== o.next.from ? ' ← ' + esc(dateLabel(o.next.to)) : ''}</span>` : '';
+    return `<div class="acard" data-occ="${o.row}" data-orig="${esc(o.name)}"><h4>${o.row ? esc(o.name) : '+ مناسبة جديدة'} ${nx}</h4>
+      <div class="row3"><label class="field">الاسم<input data-k="name" maxlength="60" value="${esc(o.name)}"></label><label class="field">الاسم بالإنجليزي<input data-k="name_en" maxlength="60" dir="ltr" value="${esc(o.name_en)}"></label>
+      <label class="field">التقويم<select data-k="cal">${opt('ميلادي', o.cal)}${opt('هجري', o.cal)}</select></label></div>
+      <div class="row3"><label class="field">من (شهر-يوم)<input data-k="from" dir="ltr" inputmode="numeric" placeholder="09-23" value="${esc(o.from)}"></label><label class="field">إلى (شهر-يوم)<input data-k="to" dir="ltr" inputmode="numeric" placeholder="09-25" value="${esc(o.to)}"></label>
+      <label class="field">نسبة الخصم ٪<input data-k="percent" inputmode="numeric" value="${esc(o.percent || '')}"></label></div>
+      <label class="field">الورش المشمولة (فارغ = الكل)<input data-k="workshops" dir="ltr" value="${esc((o.workshops || []).join(', '))}" placeholder="lamp, felt"></label>
+      <div class="arow"><label class="chk"><input type="checkbox" data-k="enabled"${o.enabled ? ' checked' : ''}>مفعّلة</label><button class="btn btn-main" type="button" data-save-occ>${o.row ? 'حفظ' : 'إضافة'}</button>${o.row ? '<button class="linkbtn" type="button" data-del-occ>حذف</button>' : ''}</div></div>`;
+  }
+  function codeCard(c) {
+    return `<div class="acard" data-code="${c.row}" data-orig="${esc(c.code)}"><h4>${c.row ? esc(c.code) : '+ كود جديد'} ${c.row ? `<span class="pill">استُخدم ${c.used}${c.max ? ' من ' + esc(c.max) : ''}</span>` : ''}</h4>
+      <div class="row2"><label class="field">الكود<input data-k="code" maxlength="20" dir="ltr" value="${esc(c.code)}" placeholder="SONDER10"></label><label class="field">نسبة الخصم ٪<input data-k="percent" inputmode="numeric" value="${esc(c.percent)}"></label></div>
+      <div class="row2"><label class="field">ينتهي في (اختياري)<input data-k="expires" type="date" value="${esc(c.expires)}"></label><label class="field">الحد الأقصى للاستخدام<input data-k="max" inputmode="numeric" value="${esc(c.max)}"></label></div>
+      <div class="arow"><label class="chk"><input type="checkbox" data-k="enabled"${c.enabled ? ' checked' : ''}>مفعّل</label><button class="btn btn-main" type="button" data-save-code>${c.row ? 'حفظ' : 'إضافة'}</button>${c.row ? '<button class="linkbtn" type="button" data-del-code>حذف</button>' : ''}</div></div>`;
+  }
+  async function openAdmin() {
+    closeAcc(); adm.hidden = false; document.body.style.overflow = 'hidden'; amsg('', 'جاري التحميل…');
+    try { const j = await api({ type: 'admin_data', token }); if (!j.ok) throw new Error(j.error); AD = j; drawAdmin(); amsg('', ''); } catch (err) { amsg('err', aerr(err.message)); }
+  }
+  $('aAdmin').addEventListener('click', openAdmin);
+  $('admClose').addEventListener('click', () => { adm.hidden = true; document.body.style.overflow = ''; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !adm.hidden) { adm.hidden = true; document.body.style.overflow = ''; } });
+  adm.querySelectorAll('.atabs button').forEach((b) => b.addEventListener('click', () => {
+    adm.querySelectorAll('.atabs button').forEach((x) => { x.setAttribute('aria-selected', x === b); $(x.dataset.pane).hidden = x !== b; });
+  }));
+  adm.addEventListener('click', async (e) => {
+    const el = e.target.closest('button'); if (!el) return;
+    const card = el.closest('.acard');
+    if (el.dataset.rm !== undefined || el.dataset.first !== undefined) {
+      if (card.dataset.ws) { const w0 = AD.workshops.find((w) => w.id === card.dataset.ws); ['price', 'salePrice', 'saleNote', 'saleNote_en'].forEach((k) => { w0[k] = aval(card, `[data-k=${k}]`); }); w0.visible = card.querySelector('[data-k=visible]').checked; }
+      const ws = card.dataset.ws, arr = ws ? AD.workshops.find((w) => w.id === ws).images : AD.hero;
+      if (!ws) { const f = AD.hero.filter(Boolean); AD.hero = f; }
+      const list3 = ws ? arr : AD.hero, i = +(el.dataset.rm ?? el.dataset.first);
+      if (el.dataset.rm !== undefined) list3.splice(i, 1); else list3.unshift(list3.splice(i, 1)[0]);
+      drawAdmin(); amsg('', 'اضغطي «حفظ» لتثبيت التغيير.');
+    } else if (el.dataset.grm !== undefined) { AD.gallery.splice(+el.dataset.grm, 1); drawAdmin(); amsg('', 'اضغطي «حفظ الصور» لتثبيت التغيير.'); }
+    else if (el.hasAttribute('data-save-ws')) {
+      const w = AD.workshops.find((x) => x.id === card.dataset.ws);
+      await adminCall({ type: 'admin_ws_save', id: w.id, price: aval(card, '[data-k=price]'), salePrice: aval(card, '[data-k=salePrice]'), saleNote: aval(card, '[data-k=saleNote]'), saleNote_en: aval(card, '[data-k=saleNote_en]'), visible: card.querySelector('[data-k=visible]').checked, images: w.images }, 'تم حفظ ' + w.name + '.');
+    } else if (el.id === 'aGenSave') {
+      const c = $('aGen'); await adminCall({ type: 'admin_settings_save', percent: aval(c, '[data-k=percent]') || 0, label: aval(c, '[data-k=label]'), label_en: aval(c, '[data-k=label_en]'), announcement: aval(c, '[data-k=announcement]'), announcement_en: aval(c, '[data-k=announcement_en]') });
+    } else if (el.hasAttribute('data-save-occ')) {
+      await adminCall({ type: 'admin_occ_save', row: +card.dataset.occ || 0, orig: card.dataset.orig, name: aval(card, '[data-k=name]'), name_en: aval(card, '[data-k=name_en]'), cal: aval(card, '[data-k=cal]'), from: aval(card, '[data-k=from]'), to: aval(card, '[data-k=to]'), percent: aval(card, '[data-k=percent]'), workshops: aval(card, '[data-k=workshops]'), enabled: card.querySelector('[data-k=enabled]').checked });
+    } else if (el.hasAttribute('data-save-code')) {
+      await adminCall({ type: 'admin_code_save', row: +card.dataset.code || 0, orig: card.dataset.orig, code: aval(card, '[data-k=code]'), percent: aval(card, '[data-k=percent]'), expires: aval(card, '[data-k=expires]'), max: aval(card, '[data-k=max]'), enabled: card.querySelector('[data-k=enabled]').checked });
+    } else if (el.hasAttribute('data-del-occ') || el.hasAttribute('data-del-code')) {
+      const occ = el.hasAttribute('data-del-occ');
+      if (!confirm(occ ? 'تحذفين هذه المناسبة؟' : 'تحذفين هذا الكود؟')) return;
+      await adminCall({ type: 'admin_row_delete', tab: occ ? 'occasions' : 'codes', row: +(occ ? card.dataset.occ : card.dataset.code), orig: card.dataset.orig }, 'تم الحذف.');
+    } else if (el.id === 'aImgSave') {
+      const gal = AD.gallery.map((g, i) => { const r = adm.querySelector(`[data-g="${i}"]`); return { image: g.image, caption: r ? aval(r, '[data-k=caption]') : g.caption, caption_en: r ? aval(r, '[data-k=caption_en]') : g.caption_en }; });
+      AD.gallery = gal; await adminCall({ type: 'admin_media_save', hero: [0, 1, 2].map((i) => AD.hero[i] || ''), gallery: gal }, 'تم حفظ الصور.');
+    }
+  });
+  adm.addEventListener('change', async (e) => {
+    const inp = e.target; if (!inp.dataset.add || !inp.files || !inp.files[0]) return;
+    const key2 = inp.dataset.add;
+    // احفظي الحقول المكتوبة قبل إعادة الرسم
+    adm.querySelectorAll('[data-g]').forEach((r) => { const g = AD.gallery[+r.dataset.g]; if (g) { g.caption = aval(r, '[data-k=caption]'); g.caption_en = aval(r, '[data-k=caption_en]'); } });
+    const wsCard = adm.querySelector(`[data-ws="${CSS.escape(key2)}"]`), keep = wsCard ? ['price', 'salePrice', 'saleNote', 'saleNote_en'].map((k) => aval(wsCard, `[data-k=${k}]`)) : null;
+    const url = await upload(inp.files[0], key2); if (!url) return;
+    if (key2 === 'hero') { AD.hero = AD.hero.filter(Boolean); if (AD.hero.length >= 3) AD.hero.pop(); AD.hero.push(url); }
+    else if (key2 === 'gallery') AD.gallery.push({ image: url, caption: '', caption_en: '' });
+    else { const w = AD.workshops.find((x) => x.id === key2); w.images.push(url); if (keep) { [w.price, w.salePrice, w.saleNote, w.saleNote_en] = keep; w.visible = wsCard.querySelector('[data-k=visible]').checked; } }
+    drawAdmin();
   });
 
   /* ---------- forms ---------- */
@@ -847,20 +1167,25 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     if (loaded) renderData();
     document.querySelectorAll('.msg').forEach((m) => { if (m.dataset.ar) m.textContent = t(m.dataset.ar); });
     if (cur && !modal.hidden) openWs(cur.id);
+    drawAccBtn(); if (me) drawMe(meBookings);
   }
   $('langBtn').addEventListener('click', () => setLang(isEn() ? 'ar' : 'en'));
 
   /* ---------- load ---------- */
   let loaded = false;
   applyStatic(); renderStatic(); drawStars();
-  const go = () => { loaded = true; renderData(); };
+  const go = () => { loaded = true; renderData(); loadMe(); };
+  drawAccBtn();
   if (!D.api) go();
   else {
     $('count').textContent = t('جاري تحميل الورش…');
     const fallback = setTimeout(() => { if (!loaded) go(); }, 6000);
     fetch(D.api).then((r) => r.json()).then((j) => {
       if (!j || !j.ok) throw new Error('bad');
-      ['workshops', 'categories', 'schedule', 'reviews', 'discount', 'announcement', 'announcement_en'].forEach((k) => { if (j[k] !== undefined) D[k] = j[k]; });
+      ['workshops', 'categories', 'schedule', 'reviews', 'discount', 'announcement', 'announcement_en', 'occasions'].forEach((k) => { if (j[k] !== undefined) D[k] = j[k]; });
+      if (Array.isArray(j.heroImages) && j.heroImages.some(Boolean)) D.hero = { ...(D.hero || {}), images: j.heroImages };
+      if (Array.isArray(j.gallery) && j.gallery.length) D.gallery = j.gallery;
+      renderStatic();
       clearTimeout(fallback); go();
     }).catch(() => { if (!loaded) { clearTimeout(fallback); go(); } });
   }
