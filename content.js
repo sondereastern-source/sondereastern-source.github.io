@@ -12,7 +12,7 @@ window.SONDER = {
 
   /* ---------- رابط جدول التحكم ---------- */
   // بعد نشر Apps Script ضعي الرابط هنا (ينتهي بـ /exec)
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbz68inChAzbwecfKhy3-9DT1djej8RG04h-PW3RzGy9GgVmEXfZ0NWhRdaAW7V732n8UA/exec',
 
   /* ---------- التواصل ---------- */
   contact: {
