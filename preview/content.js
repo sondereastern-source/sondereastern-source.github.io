@@ -475,8 +475,15 @@ window.SONDER = {
     { date: '2027-01-31', place: 'يُحدد حسب الطقس' }
   ],
 
-  // معرض أعمال المشاركين: يظهر القسم تلقائيًا أول ما تضيفين صور حقيقية من لوحة التحكم ← صور الموقع
-  gallery: [],
+  // معرض أعمال المشاركين (صور حقيقية). تقدرين تضيفين أكثر من لوحة التحكم ← صور الموقع
+  gallery: [
+    { image: 'images/work-lamps.jpg', caption: 'أباجورات مرسومة باليد', caption_en: 'Hand-painted lampshades' },
+    { image: 'images/work-felt-star.jpg', caption: 'إطار نجمة من الجوخ', caption_en: 'Felt star frame' },
+    { image: 'images/work-frame.jpg', caption: 'إطار مغلّف بالقماش', caption_en: 'Fabric-wrapped frame' },
+    { image: 'images/work-mosaic.jpg', caption: 'قواعد أكواب بأسلوب الفسيفساء', caption_en: 'Mosaic-style coasters' },
+    { image: 'images/work-flowers.jpg', caption: 'زهور من الخامات البلاستيكية', caption_en: 'Flowers from plastic materials' },
+    { image: 'images/work-felt-bear.jpg', caption: 'دبدوب من الجوخ', caption_en: 'Felt teddy bear' }
+  ],
 
   about: {
     mission: 'نصنع تجارب فنية واجتماعية تجمع الناس حول الإبداع، وتمنحهم فرصة لتجربة أشياء جديدة، وتكوين علاقات وذكريات تتجاوز حدود الحياة اليومية.',
