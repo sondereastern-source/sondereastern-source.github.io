@@ -477,12 +477,12 @@ window.SONDER = {
 
   // معرض أعمال المشاركين (صور حقيقية). تقدرين تضيفين أكثر من لوحة التحكم ← صور الموقع
   gallery: [
-    { image: 'images/work-lamps.jpg', caption: 'أباجورات مرسومة باليد', caption_en: 'Hand-painted lampshades' },
-    { image: 'images/work-felt-star.jpg', caption: 'إطار نجمة من الجوخ', caption_en: 'Felt star frame' },
-    { image: 'images/work-frame.jpg', caption: 'إطار مغلّف بالقماش', caption_en: 'Fabric-wrapped frame' },
-    { image: 'images/work-mosaic.jpg', caption: 'قواعد أكواب بأسلوب الفسيفساء', caption_en: 'Mosaic-style coasters' },
-    { image: 'images/work-flowers.jpg', caption: 'زهور من الخامات البلاستيكية', caption_en: 'Flowers from plastic materials' },
-    { image: 'images/work-felt-bear.jpg', caption: 'دبدوب من الجوخ', caption_en: 'Felt teddy bear' }
+    { image: 'images/work-lamps.jpg', caption: 'ورشة تزيين الأبجورات', caption_en: 'Lampshade Decorating Workshop' },
+    { image: 'images/work-felt-star.jpg', caption: 'ورشة فنون الجوخ', caption_en: 'Felt Arts Workshop' },
+    { image: 'images/work-frame.jpg', caption: 'ورشة تزيين الإطارات', caption_en: 'Frame Decorating Workshop' },
+    { image: 'images/work-mosaic.jpg', caption: 'ورشة بديل الفسيفساء بالورق المقوى', caption_en: 'Cardboard Mosaic Alternative Workshop' },
+    { image: 'images/work-flowers.jpg', caption: 'ورشة صناعة الزهور بالخامات البلاستيكية', caption_en: 'Flowers from Plastic Workshop' },
+    { image: 'images/work-felt-bear.jpg', caption: 'ورشة فنون الجوخ', caption_en: 'Felt Arts Workshop' }
   ],
 
   about: {
