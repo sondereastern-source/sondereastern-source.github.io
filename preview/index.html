@@ -386,15 +386,16 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
 @media (min-width:1024px){.cta .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
 .wai{width:1.25em;height:1.25em;display:inline-block;vertical-align:-.28em;color:#25D366;flex:none}.btn-main .wai,.fab .wai{color:#fff}
 .orgsub{font-size:14px;margin-top:8px}
-.pay .pl,.fpay .pl{cursor:pointer}.pay button.pl,.fpay button.pl{border:0;font:inherit;color:inherit}
+.pay .pl,.fpay .pl{cursor:pointer}.pay .pl span{padding:0;border:0;background:none;border-radius:0}.pay button.pl,.fpay button.pl{border:0;font:inherit;color:inherit}
 .pinfo{display:grid;gap:12px}.pinfo .prow{border:1px solid var(--beige);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--paper)}.pinfo .prow b{display:block;font-size:15px}.pinfo bdi{font-size:16px;font-weight:600;letter-spacing:.02em;word-break:break-all}
 .rvimgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:-6px -6px 10px}.rvimgs a{display:block;border-radius:8px;overflow:hidden;background:var(--wall);aspect-ratio:1}.rvimgs img{width:100%;height:100%;object-fit:cover;display:block}
 .rvthumbs{display:flex;gap:8px;flex-wrap:wrap}
 .chk{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--wine)}
 footer{padding-block:32px 24px}footer .cols{display:grid;gap:20px;font-size:15px}footer .cols a{display:block;text-decoration:none;padding:3px 0}
+.fh{font:700 15px/1.4 inherit;color:var(--wine);margin:0 0 6px}footer .cols a.fl-row{display:flex;align-items:center;gap:8px;padding:5px 0}footer .fl-row .ico,footer .fl-row .wai{width:18px;height:18px;flex:none}footer .fpay{margin-top:4px}footer .cols>div:first-child .sub{max-width:34em}
 footer .w{font-family:'Pinyon Script',cursive;font-size:44px;color:var(--wine);line-height:1.1}
 footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding-top:12px;border-top:1px solid var(--beige);font-size:13px;color:var(--muted)}
-@media (min-width:600px){footer .cols{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}}
+@media (min-width:600px){footer .cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr);gap:32px}}
 .fab{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;min-height:54px;border-radius:12px;box-shadow:0 10px 24px rgba(74,39,48,.3);transition:transform .2s,opacity .2s}
 .fab.hide{transform:translateY(130%);opacity:0;pointer-events:none}
 @media (min-width:600px){.fab{display:none}}@media (max-width:599px){footer{padding-bottom:96px}}
@@ -410,7 +411,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     <div class="cols">
       <div><div class="w">Sonder</div><p class="sub">لكل إنسانٍ عالمٌ كامل، مليءٌ بحكاياتٍ وأفكارٍ ومشاعر قد لا يعرفها عنه أحد. وفي Sonder، نمنحه مساحةً ليظهر.</p><p class="sub loc"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-4px"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span>المنطقة الشرقية – الدمام والخبر، والأحساء حسب الطلب</span></p></div>
       <div><a href="#about">عن SONDER</a><a href="#workshops">الورش</a><a href="#schedule">جدول الشهر</a><a href="#reviews">قالوا عن SONDER</a><a href="#feedback">اقتراحات وشكاوى</a><a href="#terms" data-pol="terms">الشروط والأحكام</a><a href="#privacy" data-pol="privacy">سياسة الخصوصية</a></div>
-      <div id="flinks"></div><div class="pay fpay" id="fpay" aria-label="طرق الدفع"></div>
+      <div><h4 class="fh">تواصل</h4><div id="flinks"></div><h4 class="fh" style="margin-top:16px">طرق الدفع</h4><div class="pay fpay" id="fpay" aria-label="طرق الدفع"></div></div>
     </div>
     <div class="bottom"><span>© <span id="yr"></span> SONDER · <a id="flLink2" href="#" target="_blank" rel="noopener" class="flcopy"><img class="fllogo sm" id="flLogo2" alt="منصة العمل الحر" hidden> وثيقة عمل حر <span class="fl" id="flNo2"></span></a></span></div>
   </div>
@@ -1023,7 +1024,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
       C.email && { href: 'mailto:' + C.email, label: C.email, ico: '<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>' }
     ].filter(Boolean);
     $('links').innerHTML = items.map((x) => `<a class="btn${x.solid ? ' solid' : ''}" href="${esc(x.href)}" target="_blank" rel="noopener"${x.aria ? ` aria-label="${x.aria}"` : ''}>${x.solid ? `${t('راسلنا عبر')} ${x.ico}` : x.ico + esc(x.label)}</a>`).join('');
-    $('flinks').innerHTML = items.map((x) => `<a href="${esc(x.href)}" target="_blank" rel="noopener"${x.aria ? ` aria-label="${x.aria}"` : ''}>${x.aria ? WAI : esc(x.label)}</a>`).join('') + (C.whatsappNumber ? `<p class="sub"><bdi dir="ltr">${esc(C.whatsappNumber)}</bdi></p>` : '');
+    $('flinks').innerHTML = items.map((x) => `<a class="fl-row" href="${esc(x.href)}" target="_blank" rel="noopener">${x.aria ? WAI + `<bdi dir="ltr">${esc(C.whatsappNumber || 'WhatsApp')}</bdi>` : x.ico + (x.label.includes('@') ? `<bdi dir="ltr">${esc(x.label)}</bdi>` : esc(x.label))}</a>`).join('');
     $('yr').textContent = Math.max(2027, new Date().getFullYear());
   }
 
