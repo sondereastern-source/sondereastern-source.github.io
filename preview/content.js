@@ -495,23 +495,23 @@ window.SONDER = {
     // قسم «التعفن الدماغي» تحت «عن SONDER». احذفي title لإخفائه.
     screen: {
       title: 'أنقِذ ذهنك من التعفن الدماغي',
-      text: 'أصبحنا محاطين بالشاشات وسرعة الحياة وتدفّق المحتوى الذي لا يتوقف، حتى صار كثيرٌ منا يعيش ما يُعرف بـ«التعفن الدماغي»: ذهنٌ مشتّت ومُرهَق من كثرة التمرير.\n\nولم يعد المصطلح مجرد مزحة على الإنترنت؛ فقد اختارته قواميس أكسفورد كلمةَ عام 2024. وفي مراجعة علمية نُشرت عام 2025 شملت 71 دراسة وأكثر من 98 ألف مشارك من المراهقين والبالغين، ارتبط الإكثار من مشاهدة المقاطع القصيرة بضعف الانتباه والقدرة على ضبط النفس، وبارتفاع القلق والتوتر. وتوصي منظمة الصحة العالمية بأن يبتعد الرضّع دون السنة عن الشاشات تمامًا، وألا يتجاوز وقتها ساعةً واحدة يوميًا للأطفال حتى الرابعة.\n\nفي المقابل، وجدت دراسة من جامعة دريكسل أن 45 دقيقة من العمل الفني خفّضت هرمون التوتر لدى 75٪ من المشاركين، مهما كانت خبرتهم في الفن.\n\nوهذا ما نقدّمه في Sonder: وقت بعيد عن الشاشة، تنشغل فيه اليدان، ويتجه التركيز إلى قطعة من صنع اليد.',
+      text: 'أصبحنا محاطين بالشاشات وسرعة الحياة وتدفّق المحتوى الذي لا يتوقف، حتى صار كثيرٌ منا يعيش ما يُعرف بـ«التعفن الدماغي»: ذهنٌ مشتّت ومُرهَق من كثرة التمرير.\n\nولم يعد المصطلح مجرد مزحة على الإنترنت؛ فقد اختارته قواميس أكسفورد كلمةَ عام 2024. وفي مراجعة علمية نُشرت عام 2025 شملت 71 دراسة وأكثر من 98 ألف مشارك من المراهقين والبالغين، ارتبط الإكثار من مشاهدة المقاطع القصيرة بضعف الانتباه والقدرة على ضبط النفس، وبارتفاع القلق والتوتر. وتوصي منظمة الصحة العالمية في إرشاداتها لعام 2020 بتقليل الجلوس الطويل لكل الأعمار من 5 سنوات فما فوق، وتخصّ الأطفال واليافعين من 5 إلى 17 سنة بالحدّ من وقت الشاشات الترفيهي.\n\nفي المقابل، وجدت دراسة من جامعة دريكسل أن 45 دقيقة من العمل الفني خفّضت هرمون التوتر لدى 75٪ من المشاركين، مهما كانت خبرتهم في الفن.\n\nوهذا ما نقدّمه في Sonder: وقت بعيد عن الشاشة، تنشغل فيه اليدان، ويتجه التركيز إلى قطعة من صنع اليد.',
       sources: [
         { label: 'أكسفورد', label_en: 'Oxford', url: 'https://www.pbs.org/newshour/world/brain-rot-is-oxfords-word-of-the-year' },
         { label: 'المراجعة العلمية', label_en: 'Scientific review', url: 'https://doi.org/10.1037/bul0000498' },
-        { label: 'منظمة الصحة العالمية', label_en: 'WHO', url: 'https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more' },
+        { label: 'منظمة الصحة العالمية', label_en: 'WHO', url: 'https://www.ncbi.nlm.nih.gov/books/NBK566048/' },
         { label: 'دراسة دريكسل', label_en: 'Drexel study', url: 'https://pubmed.ncbi.nlm.nih.gov/27695158/' }
       ],
       points: [
-        'تركيز على عمل واحد، بدل التنقّل بين عشرات المقاطع.',
+        'تركيز على عمل واحد، بدل التنقّل بين مئات المقاطع.',
         'إبداع باليد، بدل المشاهدة فقط.',
         'حديث حقيقي مع الآخرين، بدل الإشعارات.',
         'قطعة ملموسة تبقى ذكرى لوقت مميز.'
       ],
       title_en: 'Save your mind from "brain rot"',
-      text_en: 'We are surrounded by screens, a fast pace of life and endless content, until many of us live with what is called \"brain rot\": a scattered mind worn out by scrolling.\n\nThe term is no longer just an internet joke: Oxford chose it as its 2024 word of the year. A scientific review published in 2025, covering 71 studies and more than 98,000 teenagers and adults, linked heavy short-video watching with weaker attention and self-control, and with higher anxiety and stress. The World Health Organization recommends no screen time at all for babies under one, and no more than one hour a day for children up to four.\n\nOn the other hand, a Drexel University study found that 45 minutes of making art lowered the stress hormone in 75% of participants, whatever their art experience.\n\nThat is what we offer at Sonder: time away from the screen, busy hands, and focus on a piece made by hand.',
+      text_en: 'We are surrounded by screens, a fast pace of life and endless content, until many of us live with what is called \"brain rot\": a scattered mind worn out by scrolling.\n\nThe term is no longer just an internet joke: Oxford chose it as its 2024 word of the year. A scientific review published in 2025, covering 71 studies and more than 98,000 teenagers and adults, linked heavy short-video watching with weaker attention and self-control, and with higher anxiety and stress. In its 2020 guidelines, the World Health Organization recommends limiting long periods of sitting for everyone aged 5 and over, and asks children and teenagers aged 5 to 17 to limit recreational screen time.\n\nOn the other hand, a Drexel University study found that 45 minutes of making art lowered the stress hormone in 75% of participants, whatever their art experience.\n\nThat is what we offer at Sonder: time away from the screen, busy hands, and focus on a piece made by hand.',
       points_en: [
-        'Focus on one piece of work, instead of jumping between dozens of videos.',
+        'Focus on one piece of work, instead of jumping between hundreds of videos.',
         'Create with your hands, instead of only watching.',
         'Real conversation with others, instead of notifications.',
         'A real piece that stays as a memory of a special time.'
