@@ -475,13 +475,8 @@ window.SONDER = {
     { date: '2027-01-31', place: 'يُحدد حسب الطقس' }
   ],
 
-  gallery: [
-    { image: 'images/lamp-1.jpg', caption: 'أباجورة مزيّنة', caption_en: 'Decorated lampshade' },
-    { image: 'images/felt-2.jpg', caption: 'إطار نجمة من الجوخ', caption_en: 'Felt star frame' },
-    { image: 'images/frame-2.jpg', caption: 'إطار مزيّن بالسدو', caption_en: 'Frame decorated with Sadu fabric' },
-    { image: 'images/mosaic-3.jpg', caption: 'قواعد أكواب فسيفساء', caption_en: 'Mosaic coasters' },
-    { image: 'images/flowers-1.jpg', caption: 'ورد من البلاستيك', caption_en: 'Flowers made from plastic' }
-  ],
+  // معرض أعمال المشاركين: يظهر القسم تلقائيًا أول ما تضيفين صور حقيقية من لوحة التحكم ← صور الموقع
+  gallery: [],
 
   about: {
     mission: 'نصنع تجارب فنية واجتماعية تجمع الناس حول الإبداع، وتمنحهم فرصة لتجربة أشياء جديدة، وتكوين علاقات وذكريات تتجاوز حدود الحياة اليومية.',
