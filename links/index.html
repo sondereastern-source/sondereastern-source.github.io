@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SONDER | روابط</title>
+<meta name="description" content="SONDER: ورش فنية وتجارب إبداعية في الدمام والخبر والأحساء.">
+<meta property="og:title" content="SONDER">
+<meta property="og:description" content="اصنع شيئًا بيديك، وعِش تجربة جديدة.">
+<meta property="og:image" content="https://sondereastern.com/images/share.jpg">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#7A2E3A;--ink:#3B2A30;--bg1:#F6F1E7;--bg2:#EFE8DA}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;justify-content:center;padding:28px 16px 40px;min-height:100vh;overflow-x:hidden}
+.card{position:relative;width:100%;max-width:440px;padding:46px 26px 34px}
+/* corner frame */
+.corner{position:absolute;width:150px;height:150px;pointer-events:none}
+.corner svg{width:100%;height:100%;overflow:visible}
+.corner path,.corner circle{stroke:var(--wine);fill:none;stroke-width:1.3;stroke-linecap:round}
+.corner .dot{fill:var(--wine);stroke:none}
+.c-tr{top:0;right:0;transform:scaleX(-1)}.c-bl{bottom:0;left:0;transform:scaleY(-1)}
+.corner .draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s ease-out .2s forwards}
+.corner .dot{opacity:0;animation:pop .6s ease-out 1.8s forwards,breathe 3.6s ease-in-out 2.6s infinite}
+.corner .spark{transform-origin:center;transform-box:fill-box;opacity:0;animation:pop .6s ease-out 2s forwards,twinkle 4s ease-in-out 2.8s infinite}
+.corner .star{fill:#7A2E3A;stroke:none;opacity:0;animation:blink 4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:0}35%,65%{opacity:.9}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@keyframes breathe{50%{opacity:.35}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.6) rotate(45deg)}}
+/* scattered motifs */
+.motif{position:fixed;inset:0;pointer-events:none;z-index:0}
+.card>*:not(.corner){position:relative;z-index:1}
+.wm{text-align:center;margin:6px auto 22px;width:78%;max-width:300px;opacity:0;animation:fade 1s ease-out .3s forwards}
+.wm img{width:100%;height:auto;display:block}
+.poem{text-align:center;font-family:"Amiri",serif;font-size:clamp(12px,3.55vw,16.5px);line-height:2;color:#4A2730;margin:0 -8px 26px;opacity:0;animation:fade 1s ease-out .9s forwards}
+.poem .l{display:block;white-space:nowrap}
+.poem .q{font-weight:700;color:var(--wine)}
+.poem .end{margin-top:8px;font-weight:700;color:var(--wine);font-size:1.6em;line-height:1.5}
+.poem .end .h{font-size:.7em;vertical-align:.12em}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.links{display:flex;flex-direction:column;gap:12px}
+.b{display:flex;align-items:center;gap:10px;min-height:58px;border-radius:30px;padding:6px 8px 6px 18px;border:1.6px solid var(--c);background:rgba(255,255,255,.42);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;transition:transform .2s,background .2s;opacity:0;animation:fade .7s ease-out forwards}
+.b:hover,.b:focus-visible{background:rgba(255,255,255,.75);transform:translateY(-2px)}
+.b:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.b .t{flex:1;text-align:center}
+.b .t[dir=ltr]{font-family:"Cormorant Garamond",serif;font-size:19px;letter-spacing:.04em}
+.b .sp{width:44px;flex:none}
+.ic{width:44px;height:44px;flex:none}
+.foot{margin-top:28px;text-align:center;font-size:12px;color:#7A6668}
+.foot a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.corner .draw{stroke-dashoffset:0}.corner .dot,.corner .star,.wm,.poem,.b{opacity:1}}
+</style>
+</head>
+<body>
+<svg class="motif" aria-hidden="true" id="motif"></svg>
+<main class="card">
+  <div class="corner c-tr" aria-hidden="true"></div><div class="corner c-bl" aria-hidden="true"></div>
+
+  <h1 class="wm"><img src="logo.png" alt="Sonder – Creative Experiences" width="615" height="305"></h1>
+
+  <p class="poem">
+    <span class="l q">تخيّل أن يسألك أحدهم يومًا: ماذا فعلت بكل هذه السنوات؟</span>
+    <span class="l">ستمضي السنوات على أي حال، فاجعل منها ذكريات تستحق أن تُروى.</span>
+    <span class="l">اصنع شيئًا بيديك، وعِش تجربة جديدة.</span>
+    <span class="l end">عِش ولا تتعايش <span class="h">♡</span></span>
+  </p>
+
+  <nav class="links" id="links" aria-label="روابط SONDER"></nav>
+
+  <p class="foot"><a href="https://sondereastern.com">sondereastern.com</a></p>
+</main>
+
+<script>
+{
+  const L = [
+    ['ورشنا','https://sondereastern.com/#workshops','#4A5E7A','#DCE4EE','brush'],
+    ['الموقع الإلكتروني','https://sondereastern.com','#5B4A86','#E6DFF1','globe'],
+    ['ملف المؤسسة التعريفي','https://sondereastern.com/files/sonder-profile-ar.pdf','#8A4A55','#F2DEDF','file'],
+    ['من أعمال المشاركين','https://sondereastern.com/#gallery','#5A6136','#E0E3CF','image'],
+    ['WhatsApp','https://wa.me/966538444309','#8A6A1F','#F3E7C4','wa'],
+    ['TikTok','https://www.tiktok.com/@sonder.eastern','#3E6658','#DDE9E4','tt']
+  ];
+  const I = {
+    brush:'<path d="M14 4l6 6-8 8H6v-6z"/><path d="M4 20c1-3 3-4 5-4"/>',
+    globe:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',
+    file:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    image:'<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 4 4 2-2 3 3"/>',
+    wa:'<path d="M5 19l1.3-3.6A7.5 7.5 0 1 1 9 18z"/><path d="M9.5 9.5c.3 2 2 3.8 4 4.3l1-1 1.6.8"/>',
+    tt:'<path d="M14 4v10a3.5 3.5 0 1 1-3-3.5"/><path d="M14 4c.5 2.5 2 4 4.5 4"/>'
+  };
+  const icon = (k, c, bg) => `<svg class="ic" viewBox="0 0 36 34" aria-hidden="true"><circle cx="18" cy="17" r="13" fill="${bg}"/><circle cx="3" cy="4" r="1.3" fill="${c}"/><circle cx="33" cy="30" r="1.1" fill="${c}"/><path d="M32 3l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="${c}"/><g transform="translate(6 5)" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${I[k]}</g></svg>`;
+  document.getElementById('links').innerHTML = L.map(([t, u, c, bg, k], i) => {
+    const ltr = /^[A-Za-z]/.test(t);
+    return `<a class="b" href="${u}" target="_blank" rel="noopener" style="--c:${c};animation-delay:${1.1 + i * .12}s">${icon(k, c, bg)}<span class="t"${ltr ? ' dir="ltr"' : ''}>${t}</span><span class="sp"></span></a>`;
+  }).join('');
+
+  // corner ornament: line along both edges with a soft curl, a dot and a spark
+  // wavy corner: two soft waves along both edges that gently ripple
+  // wavy corner lines; the outer one runs further than the inner one
+  const wave = (o, a, ph, end) => {
+    let d = `M${o} ${end}`, i = 0;
+    for (let y = end; y > 26; y -= 14, i++) d += ` Q${o + (i % 2 ? a : -a) * ph} ${y - 7} ${o} ${y - 14}`;
+    d += ` Q${o} ${o} 26 ${o}`; i = 0;
+    for (let x = 26; x < end; x += 14, i++) d += ` Q${x + 7} ${o + (i % 2 ? a : -a) * ph} ${x + 14} ${o}`;
+    return d;
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const anim = (o, a, end) => still ? '' : `<animate attributeName="d" dur="3.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="${wave(o, a, 1, end)};${wave(o, a, 0.35, end)};${wave(o, a, 1, end)}"/>`;
+  const C = `<svg viewBox="0 0 160 160"><path class="draw" d="${wave(6, 6, 1, 152)}">${anim(6, 6, 152)}</path><path class="draw" d="${wave(18, 4, -1, 96)}" style="opacity:.55">${anim(18, 4, 96)}</path><circle class="dot" cx="18" cy="104" r="2.2"/><circle class="dot" cx="104" cy="18" r="2.2"/><g class="stars"></g></svg>`;
+  const STAR = 'M0 -5l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z';
+  const spot = () => { const x = 30 + Math.random() * 70, y = 30 + Math.random() * 70; return `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(0.7 + Math.random() * 0.6).toFixed(2)})`; };
+  document.querySelectorAll('.corner').forEach((el) => {
+    el.innerHTML = C;
+    const g = el.querySelector('.stars');
+    for (let i = 0; i < 3; i++) {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', STAR); p.setAttribute('class', 'star'); p.setAttribute('transform', spot());
+      p.style.animationDelay = (2 + i * 1.3) + 's';
+      p.addEventListener('animationiteration', () => p.setAttribute('transform', spot()));
+      g.appendChild(p);
+    }
+  });
+
+  // scattered background motifs in soft brand tones
+  const m = document.getElementById('motif'), W = innerWidth, H = Math.max(innerHeight, document.body.scrollHeight);
+  m.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let s = '', seed = 7; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 26; i++) {
+    const x = r() * W, y = r() * H, z = 3 + r() * 4, k = i % 3;
+    if (k === 0) s += `<path d="M${x} ${y - z * 2}l${z * .6} ${z * 1.4} ${z * 1.4} ${z * .6}-${z * 1.4} ${z * .6}-${z * .6} ${z * 1.4}-${z * .6}-${z * 1.4}-${z * 1.4}-${z * .6} ${z * 1.4}-${z * .6}z" fill="#C9B99A" opacity=".45"/>`;
+    else if (k === 1) s += `<circle cx="${x}" cy="${y}" r="${z / 2}" fill="#D9A3A6" opacity=".5"/>`;
+    else s += `<path d="M${x} ${y}c6-8 14-8 20 0" stroke="#C9B99A" stroke-width="1.4" fill="none" opacity=".4"/>`;
+  }
+  m.innerHTML = s;
+}
+</script>
+</body>
+</html>
