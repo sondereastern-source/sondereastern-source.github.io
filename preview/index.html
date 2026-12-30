@@ -734,7 +734,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     'حسابي': 'My account', 'موثّق من منصة العمل الحر': 'Verified by the Freelance platform', 'رأيك يهمنا، شاركنا تجربتك': 'Your opinion matters: share your experience', 'صور من القطعة أو الورشة (حتى 3، اختياري)': 'A photo of your piece or the workshop (optional)', '+ إضافة صورة': '+ Add a photo', 'الصورة غير مدعومة، يُرجى تجربة صورة أخرى.': 'This image is not supported. Try another one.', 'اختر طريقة الدفع': 'Choose how to pay', 'للحفاظ على أمانك: لا نطلب بيانات البطاقة أو رموز التحقق أبدًا.': 'We never ask for your card details or verification code. Transfers are made only from your own bank or wallet app.', 'بعيدًا عن الشاشة': 'Away from the screen', 'الشروط والأحكام': 'Terms and conditions', 'سياسة الخصوصية': 'Privacy policy', 'قرأت سياسة الإلغاء و': 'I have read the cancellation policy and the', 'وأوافق عليها': 'and I agree to them', 'موقعنا: المنطقة الشرقية – الدمام، الخبر، الأحساء': 'Where we are: Eastern Province – Dammam, Khobar, Al-Ahsa', 'المنطقة الشرقية – الدمام، الخبر، الأحساء': 'Eastern Province – Dammam, Khobar, Al-Ahsa', 'البريد الإلكتروني (يصل عليه تأكيد الحجز)': 'Email (your confirmation is sent here)', 'سياسة الإلغاء': 'Cancellation policy', 'قرأت سياسة الإلغاء وأوافق عليها': 'I have read and agree to the cancellation policy',
     'إتمام الدفع': 'Last step: make the transfer',
     'الوقت المتبقي': 'Time left', 'رقم الحجز': 'Booking no.', 'المبلغ': 'Amount', 'في ملاحظة التحويل.': 'in the transfer note.', 'إرفاق الإيصال': 'Upload the receipt',
-    'نسخ': 'Copy', 'تم النسخ ✓': 'Copied ✓', 'تواصل معنا عبر الواتساب لإرسال بيانات التحويل.': 'Message us on WhatsApp and we will send you the transfer details.',
+    'نسخ': 'Copy', 'تم النسخ ✓': 'Copied ✓', 'بيانات التحويل غير متاحة حاليًا، يُرجى المحاولة بعد قليل.': 'Transfer details are not available right now. Please try again shortly.',
     'انتهت مهلة التحويل وعاد المقعد متاحًا. يمكن الحجز من جديد، أو التواصل معنا عبر الواتساب في حال إتمام التحويل.': 'The transfer time is over and the seat was released. You can book again, or message us on WhatsApp if you already transferred.',
     'جاري رفع الإيصال…': 'Uploading the receipt…', 'تم استلام الإيصال ✓': 'We received your receipt ✓', 'الصورة غير مدعومة، يُرجى رفع صورة أو لقطة شاشة للإيصال.': 'This image is not supported. Take a photo or screenshot of the receipt and upload it.',
     'تعذّر رفع الصورة، يُرجى المحاولة مرة أخرى أو إرسال الإيصال عبر الواتساب.': 'The image did not upload. Try again or send the receipt on WhatsApp.',
@@ -1482,7 +1482,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   function payShow(i) {
     const P = D.pay || [], x = P[i], p = payCur || {};
     $('pChoose').querySelectorAll('[data-pm]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.pm === i)));
-    if (!P.length) { $('pMethods').innerHTML = `<p class="sub">${t('تواصل معنا عبر الواتساب لإرسال بيانات التحويل.')}</p>`; return; }
+    if (!P.length) { $('pMethods').innerHTML = `<p class="sub">${t('بيانات التحويل غير متاحة حاليًا، يُرجى المحاولة بعد قليل.')}</p>`; return; }
     if (!x) { $('pMethods').innerHTML = ''; return; }
     const bank = x.id === 'iban', en = isEn(), amt = `${p.total} ${SAR()}`, nm = L(x, 'name');
     const row = (label, val, copy) => `<div class="pmrow"><div><small>${esc(label)}</small><b${/[\u0600-\u06FF]/.test(val) ? ' style="direction:rtl"' : ''}>${esc(val)}</b></div><button type="button" class="copyb" data-copy="${esc(copy == null ? val : copy)}" aria-label="${t('نسخ')} ${esc(label)}">${COPY}</button></div>`;
@@ -1500,7 +1500,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
       return `<div class="prow"><div><b>${esc(nm)}</b><bdi dir="ltr">${esc(p.value)}</bdi></div><button type="button" class="copyb" data-copy="${esc(p.value)}" aria-label="${t('نسخ')} ${esc(nm)}">${COPY}</button></div>`
         + (hd ? `<div class="prow"><div><b>${t('اسم صاحب الحساب')}</b><bdi>${esc(hd)}</bdi></div><button type="button" class="copyb" data-copy="${esc(hd)}" aria-label="${t('نسخ')} ${t('اسم صاحب الحساب')}">${COPY}</button></div>` : '');
     });
-    $('piBody').innerHTML = rows.length ? rows.join('') : `<p class="sub">${t('تواصل معنا عبر الواتساب لإرسال بيانات التحويل.')}</p>`;
+    $('piBody').innerHTML = rows.length ? rows.join('') : `<p class="sub">${t('بيانات التحويل غير متاحة حاليًا، يُرجى المحاولة بعد قليل.')}</p>`;
     piM.hidden = false; document.body.style.overflow = 'hidden'; $('piClose').focus();
   }
   const closePinfo = () => { piM.hidden = true; document.body.style.overflow = ''; };
@@ -2104,7 +2104,8 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     const fallback = setTimeout(() => { if (!loaded) go(); }, 6000);
     fetch(D.api).then((r) => r.json()).then((j) => {
       if (!j || !j.ok) throw new Error('bad');
-      ['workshops', 'categories', 'days', 'table', 'reviews', 'discount', 'announcement', 'announcement_en', 'occasions', 'pay', 'policy', 'policy_en', 'attend', 'attend_en', 'giftDays'].forEach((k) => { if (j[k] !== undefined) D[k] = j[k]; });
+      ['workshops', 'categories', 'days', 'table', 'reviews', 'discount', 'announcement', 'announcement_en', 'occasions', 'policy', 'policy_en', 'attend', 'attend_en', 'giftDays'].forEach((k) => { if (j[k] !== undefined) D[k] = j[k]; });
+      if (Array.isArray(j.pay) && j.pay.length) D.pay = j.pay;
       if (Array.isArray(j.heroImages) && j.heroImages.some(Boolean)) D.hero = { ...(D.hero || {}), images: j.heroImages };
       if (Array.isArray(j.gallery) && j.gallery.length) D.gallery = j.gallery;
       renderStatic();

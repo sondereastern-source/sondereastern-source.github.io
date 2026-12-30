@@ -28,6 +28,13 @@ window.SONDER = {
   // شعارات طرق الدفع: برق وSTC Bank وurpay تظهر بالشعار بس، والتحويل البنكي بأيقونة وكلمة
   payLogos: { barq: 'images/pay-barq.png', stc: 'images/pay-stcbank.png', urpay: 'images/pay-urpay.png', iban: '' },
   payment: ['برق', 'STC Bank', 'urpay', 'تحويل بنكي'],
+  // بيانات التحويل الاحتياطية: تطلع لو الجدول ما رد. البيانات الأساسية تُعدَّل من لوحة التحكم ← الدفع والإعدادات
+  pay: [
+    { id: 'barq', name: 'برق', name_en: 'Barq', value: '0501219722', holder: 'Hadeel Alhamadi' },
+    { id: 'stc', name: 'STC Bank', name_en: 'STC Bank', value: '0501219722', holder: 'Hadeel Alhamadi' },
+    { id: 'urpay', name: 'urpay', name_en: 'urpay', value: '0501219722', holder: 'Hadeel Alhamadi' },
+    { id: 'iban', name: 'تحويل بنكي – الراجحي أعمال', name_en: 'Bank transfer – Al Rajhi Business', value: 'SA6880000503608016214563', holder: 'Hadeel Alhamadi' }
+  ],
   payment_en: ['Barq', 'STC Bank', 'urpay', 'Bank transfer'],
 
   /* ---------- تتبع الإعلانات (مجاني، اختياري) ---------- */
