@@ -309,8 +309,10 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
     <button class="btn btn-line" id="rvOpen" style="margin-top:18px" aria-expanded="false" aria-controls="rvForm"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>رأيك يهمنا، شاركنا تجربتك</button>
     <form class="form" id="rvForm" hidden novalidate>
       <h3 style="margin:0;font-size:24px">تقييم التجربة</h3>
-      <p class="sub" style="font-size:14px">للتقييم: رقم الحجز والبريد الإلكتروني المستخدم في الحجز.</p>
-      <div class="two">
+      <p class="sub" style="font-size:14px" id="rvHelp">للتقييم: رقم الحجز والبريد الإلكتروني المستخدم في الحجز.</p>
+      <p class="sub" style="font-size:14px" id="rvInvHelp" hidden>شكرًا لحضورك معنا 🤍 يسعدنا معرفة رأيك في التجربة.</p>
+      <label class="field" id="rvNameF" hidden>الاسم (اختياري)<input id="rvName" maxlength="40" autocomplete="given-name"></label>
+      <div class="two" id="rvIdBox">
         <label class="field">رقم الحجز<input id="rvId" maxlength="12" dir="ltr" class="tel" placeholder="SN-1024" autocomplete="off"></label>
         <label class="field">البريد الإلكتروني المسجّل في الحجز<input id="rvEmail" type="email" inputmode="email" dir="ltr" class="tel" maxlength="120" autocomplete="email" placeholder="name@example.com"></label>
       </div>
@@ -798,6 +800,10 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     'يُرجى إدخال رقم الحجز، مثل SN-1024': 'Enter your booking number, like SN-1024', 'شكرًا لك! وصلنا تقييمك 🤍': 'Thank you! We received your review 🤍', 'رقم الحجز والبريد الإلكتروني غير متطابقين، يُرجى التحقق منهما.': 'The booking number and email do not match. Please check them.',
     'التقييم متاح بعد تأكيد الحجز.': 'Reviews open once the booking is confirmed.', 'يُتاح التقييم بعد موعد الورشة.': 'Reviews open after your workshop.', 'تم تقييم هذا الحجز من قبل، شكرًا لك 🤍': 'You already reviewed this booking, thank you 🤍', 'المصادر:': 'Sources:', 'بحر الراكة': 'Al-Rakah Beach', 'جبل المريكبات': 'Jabal Al-Murikbat', 'جبل الشعلة': 'Jabal Al-Shulah', 'احتمال مطر': 'Chance of rain', 'توقع قريب: مطر خفيف محتمل مساءً': 'Near-term forecast: light rain possible in the evening',
     /* 2026-12-30 */
+    'تم استخدام هذا الرابط من قبل، شكرًا لك 🤍': 'This link has already been used. Thank you 🤍',
+    'رابط التقييم غير صحيح، يُرجى التواصل معنا عبر الواتساب.': 'This review link is not valid. Please contact us on WhatsApp.',
+    'الاسم (اختياري)': 'Name (optional)',
+    'شكرًا لحضورك معنا 🤍 يسعدنا معرفة رأيك في التجربة.': 'Thank you for joining us 🤍 We would love to hear about your experience.',
     'SONDER | اصنع شيئًا يشبه عالمك': 'SONDER | Make something that feels like your world',
     'الأيام المتاحة عليها نقطة، وبالضغط على اليوم تظهر الورش والأوقات': 'Available days have a dot. Tap a day to see its workshops and times',
     'آراء العملاء': 'Customer reviews',
@@ -1240,7 +1246,8 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   function drawStars() { const v = (document.querySelector('[name=rv]:checked') || {}).value || '5'; $('rvStars').innerHTML = [5, 4, 3, 2, 1].map((n) => `<input type="radio" name="rv" id="st${n}" value="${n}"${String(n) === v ? ' checked' : ''}><label for="st${n}" aria-label="${isEn() ? `${n} of 5` : `${n} من 5`}">★</label>`).join(''); }
   const rvToggle = (open) => { $('rvForm').hidden = !open; $('rvOpen').setAttribute('aria-expanded', open); if (open) $('rvForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
   $('rvOpen').addEventListener('click', () => rvToggle($('rvForm').hidden));
-  const openReview = (id, email) => { if (id) $('rvId').value = id; if (email) $('rvEmail').value = email; location.hash = ''; document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' }); rvToggle(true); };
+  const setInv = (on) => { $('rvIdBox').hidden = on; $('rvHelp').hidden = on; $('rvInvHelp').hidden = !on; $('rvNameF').hidden = !on; };
+  const openReview = (id, email) => { setInv(/^RV-/i.test(id || '')); if (id) $('rvId').value = id; if (email) $('rvEmail').value = email; location.hash = ''; document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' }); rvToggle(true); };
 
   /* ---------- details sheet ---------- */
   const modal = $('modal'); let last = null, cur = null;
@@ -1675,7 +1682,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   const aerr = (e) => AERR[e] || 'ما وصلت الرسالة، جرّبي مرة ثانية.';
   const aval = (el, sel) => { const x = el.querySelector(sel); return x ? x.value.trim() : ''; };
   const aon = (el, sel) => { const x = el.querySelector(sel); return !!(x && x.checked); };
-  const KEYS = ['bookings', 'requests', 'days', 'reviews', 'gifts', 'inventory', 'finance', 'expenses', 'waitlist', 'workshops', 'occasions', 'codes', 'pay', 'extras', 'places', 'budgets', 'settings', 'hero', 'gallery'];
+  const KEYS = ['bookings', 'requests', 'days', 'reviews', 'gifts', 'inventory', 'finance', 'expenses', 'waitlist', 'workshops', 'occasions', 'codes', 'pay', 'extras', 'places', 'budgets', 'settings', 'hero', 'gallery', 'invites'];
   async function adminCall(data, okMsg) {
     amsg('', 'جاري الحفظ…');
     try { const j = await api({ ...data, token }); if (!j.ok) throw new Error(j.error); KEYS.forEach((k) => { if (j[k] !== undefined) AD[k] = j[k]; }); drawAdmin(); amsg('ok', j.warn ? '⚠️ ' + j.warn : (okMsg || 'تم الحفظ.')); return j; }
@@ -1756,7 +1763,11 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
 
   function drawRv() {
     const L3 = AD.reviews || [], wait = L3.filter((r) => !r.published).length;
-    $('pRv').innerHTML = `<div class="arow"><span class="pill${wait ? ' on' : ''}">غير منشورة: ${wait}</span></div><p class="ahelp">«نشر» يطلع التقييم في الموقع بأول حرف من الإيميل. «إخفاء» يشيله ويبقى عندكِ. «إخفاء كلمة» يحوّل كلمة مسيئة إلى •••. الصور ما تطلع إلا بعد «اعتماد الصور». الملاحظة الخاصة ما تنشر أبدًا.</p>` +
+    const SITE = 'https://sondereastern.com/', INV = AD.invites || [];
+    const invHTML = `<div class="acard"><h4><span>روابط تقييم للمشاركات السابقة</span></h4><p class="ahelp">للي حضروا ورشة قبل الموقع: كل رابط لمشاركة وحدة، ويشتغل مرة وحدة بس. التقييم يوصلكِ هنا للمراجعة قبل النشر.</p>
+      <div class="arow"><label class="field" style="flex:1">الورشة<select data-k="invws">${(AD.workshops || []).map((w) => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('')}</select></label><button class="btn btn-main mini" type="button" data-inv-add>+ رابط جديد</button></div>
+      ${INV.map((v) => `<div class="arow" style="border-top:1px solid var(--beige);padding-top:8px"><span style="flex:1"><b><bdi dir="ltr">${esc(v.code)}</bdi></b> · ${esc(wsName(v.workshop))}<br><span class="ahelp">${v.used ? '✓ تم التقييم ' + esc(v.usedAt) : 'لم يُستخدم بعد'}</span></span>${v.used ? '' : `<button class="btn btn-line mini" type="button" data-copy-inv="${esc(SITE + '#review=' + v.code)}">نسخ الرابط</button><a class="btn btn-line mini" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('شكرًا لحضورك ' + wsName(v.workshop) + ' مع SONDER 🤍\nيسعدنا نسمع رأيك في التجربة:\n' + SITE + '#review=' + v.code)}">واتساب</a>`}</div>`).join('')}</div>`;
+    $('pRv').innerHTML = invHTML + `<div class="arow"><span class="pill${wait ? ' on' : ''}">غير منشورة: ${wait}</span></div><p class="ahelp">«نشر» يطلع التقييم في الموقع بأول حرف من الإيميل. «إخفاء» يشيله ويبقى عندكِ. «إخفاء كلمة» يحوّل كلمة مسيئة إلى •••. الصور ما تطلع إلا بعد «اعتماد الصور». الملاحظة الخاصة ما تنشر أبدًا.</p>` +
       (L3.length ? L3.map((r) => `<div class="acard" data-rrow="${r.row}" data-orig="${esc(r.comment.slice(0, 40))}"><h4><span>${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span><span class="badge ${r.published ? 'paid' : 'wait'}" style="margin:0">${r.published ? 'منشور' : 'غير منشور'}</span></h4>
         ${r.comment ? `<p style="margin:0" dir="auto">${esc(r.comment)}</p>` : ''}${r.private ? `<p class="alert y" style="margin:0">🔒 ملاحظة خاصة: ${esc(r.private)}</p>` : ''}
         <p class="ahelp">يظهر: <bdi dir="ltr">${esc(r.shown)}</bdi> · ${esc(wsName(r.workshop))} · ${esc(r.date)}${r.booking ? ' · ' + esc(r.booking) + ' · <bdi dir="ltr">' + esc(r.email) + '</bdi>' : ''}</p>
@@ -1913,6 +1924,8 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     else if (el.hasAttribute('data-save-day')) {
       await adminCall({ type: 'admin_day_save', date: card.dataset.day && !card.querySelector('[data-k=date]') ? card.dataset.day : aval(card, '[data-k=date]'), place: aval(card, '[data-k=place]'), map: aval(card, '[data-k=map]'), from: aval(card, '[data-k=from]') || defH(aval(card, '[data-k=date]') || card.dataset.day)[0], to: aval(card, '[data-k=to]') || defH(aval(card, '[data-k=date]') || card.dataset.day)[1], seats: aval(card, '[data-k=seats]'), note: aval(card, '[data-k=note]'), locked: aon(card, '[data-k=locked]') }, 'تم حفظ اليوم.').then((j) => { if (j && j.told) amsg('ok', `تم الحفظ، ووصل ${j.told} عميلات إيميل بالمكان الجديد.`); });
     } else if (el.hasAttribute('data-del-day')) { if (confirm('تحذفين هذا اليوم من الجدول؟')) await adminCall({ type: 'admin_day_delete', date: card.dataset.day }, 'انحذف اليوم.'); }
+    else if (el.hasAttribute('data-inv-add')) { await adminCall({ type: 'admin_invite_add', workshop: aval(card, '[data-k=invws]') }, 'انضاف رابط جديد.'); }
+    else if (el.dataset.copyInv) { try { await navigator.clipboard.writeText(el.dataset.copyInv); el.textContent = '✓ تم النسخ'; } catch (_) { prompt('انسخي الرابط:', el.dataset.copyInv); } return; }
     else if (el.dataset.rv) {
       const act = el.dataset.rv; let word = '';
       if (act === 'delete' && !confirm('تحذفين هذا التقييم نهائيًا؟')) return;
@@ -2017,18 +2030,19 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   $('rvForm').addEventListener('submit', async (e) => {
     e.preventDefault(); const m = $('rvMsg');
     const id = $('rvId').value.trim().toUpperCase(), email = $('rvEmail').value.trim().toLowerCase();
-    if (!/^SN-\d+$/.test(id)) { say(m, 'err', 'يُرجى إدخال رقم الحجز، مثل SN-1024'); $('rvId').focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { say(m, 'err', 'يُرجى إدخال بريد إلكتروني صحيح.'); $('rvEmail').focus(); return; }
+    const inv = /^RV-[A-Z0-9]{6}$/.test(id);
+    if (!inv && !/^SN-\d+$/.test(id)) { say(m, 'err', 'يُرجى إدخال رقم الحجز، مثل SN-1024'); $('rvId').focus(); return; }
+    if (!inv && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { say(m, 'err', 'يُرجى إدخال بريد إلكتروني صحيح.'); $('rvEmail').focus(); return; }
     const text = $('rvText').value.trim(), priv = $('rvPriv').value.trim();
     if (!text && !priv) { say(m, 'err', 'يُرجى كتابة التجربة بكلمتين على الأقل.'); $('rvText').focus(); return; }
     const rating = +((e.target.querySelector('[name=rv]:checked') || {}).value || 5);
     if (!D.api) { say(m, 'err', 'هذا النموذج يعمل بعد ربط الموقع بجدول التحكم.'); return; }
     say(m, '', 'جاري الإرسال…');
     try {
-      const j = await api({ type: 'review', id, email, rating, comment: text, private: priv, photos: rvPhotos, website: hp(e.target) });
+      const j = await api({ type: 'review', id, email, name: inv ? $('rvName').value.trim() : '', rating, comment: text, private: priv, photos: rvPhotos, website: hp(e.target) });
       if (!j.ok) throw new Error(j.error);
-      say(m, 'ok', 'شكرًا لك! وصلنا تقييمك 🤍'); e.target.reset(); drawStars(); rvPhotos = []; drawRvThumbs();
-    } catch (err) { say(m, 'err', { match: 'رقم الحجز والبريد الإلكتروني غير متطابقين، يُرجى التحقق منهما.', notpaid: 'التقييم متاح بعد تأكيد الحجز.', early: 'يُتاح التقييم بعد موعد الورشة.', done: 'تم تقييم هذا الحجز من قبل، شكرًا لك 🤍', image: 'الصورة غير مدعومة، يُرجى تجربة صورة أخرى.' }[err.message] || 'تعذّر الإرسال، يُرجى المحاولة مرة أخرى أو التواصل معنا عبر الواتساب.'); }
+      say(m, 'ok', 'شكرًا لك! وصلنا تقييمك 🤍'); e.target.reset(); setInv(false); drawStars(); rvPhotos = []; drawRvThumbs();
+    } catch (err) { say(m, 'err', { match: inv ? 'رابط التقييم غير صحيح، يُرجى التواصل معنا عبر الواتساب.' : 'رقم الحجز والبريد الإلكتروني غير متطابقين، يُرجى التحقق منهما.', notpaid: 'التقييم متاح بعد تأكيد الحجز.', early: 'يُتاح التقييم بعد موعد الورشة.', done: inv ? 'تم استخدام هذا الرابط من قبل، شكرًا لك 🤍' : 'تم تقييم هذا الحجز من قبل، شكرًا لك 🤍', image: 'الصورة غير مدعومة، يُرجى تجربة صورة أخرى.' }[err.message] || 'تعذّر الإرسال، يُرجى المحاولة مرة أخرى أو التواصل معنا عبر الواتساب.'); }
   });
 
   /* ---------- menu, intro, floating button, nudge ---------- */
@@ -2056,7 +2070,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     loaded = true; renderData(); loadMe(); showResume();
     const h = decodeURIComponent(location.hash || '');
     const g = h.match(/^#gift=(GIFT-[A-Z0-9]+)/i); if (g && D.api) openGiftCard(g[1].toUpperCase());
-    const r = h.match(/^#review=(SN-\d+)/i); if (r) setTimeout(() => openReview(r[1].toUpperCase()), 400);
+    const r = h.match(/^#review=((?:SN-\d+)|(?:RV-[A-Z0-9]{6}))/i); if (r) setTimeout(() => openReview(r[1].toUpperCase()), 400);
   };
   drawAccBtn();
   if (!D.api) go();
