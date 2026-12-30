@@ -118,7 +118,7 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" id="logo" aria-label="SONDER - الصفحة الرئيسية"><span class="w">Sonder</span><span class="t">CREATIVE EXPERIENCES</span></a>
-    <nav class="nav" aria-label="القائمة الرئيسية"><a href="#about">عن SONDER</a><a href="#workshops">الورش</a><a href="#schedule">جدول الشهر</a><a href="#reviews">قالوا عن SONDER</a><a href="#feedback">اقتراحات وشكاوى</a><a href="#contact">تواصل</a></nav>
+    <nav class="nav" aria-label="القائمة الرئيسية"><a href="#about">عن SONDER</a><a href="#workshops">الورش</a><a href="#schedule">جدول الشهر</a><a href="#reviews">آراء العملاء</a><a href="#feedback">اقتراحات وشكاوى</a><a href="#contact">تواصل</a></nav>
     <div class="top-act">
       <button class="icon-btn lang" id="langBtn" type="button" lang="en">EN</button>
       <button class="icon-btn acc-btn" id="accBtn" type="button" aria-label="حسابي"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="acc-lab" id="accLab">تسجيل الدخول</span></button>
@@ -127,7 +127,7 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M10 17h10"/></svg></button>
     </div>
   </div>
-  <nav class="drawer" id="drawer" aria-label="القائمة"><a href="#about">عن SONDER</a><a href="#workshops">الورش</a><a href="#schedule">جدول الشهر</a><a href="#reviews">قالوا عن SONDER</a><a href="#feedback">اقتراحات وشكاوى</a><a href="#contact">تواصل</a></nav>
+  <nav class="drawer" id="drawer" aria-label="القائمة"><a href="#about">عن SONDER</a><a href="#workshops">الورش</a><a href="#schedule">جدول الشهر</a><a href="#reviews">آراء العملاء</a><a href="#feedback">اقتراحات وشكاوى</a><a href="#contact">تواصل</a></nav>
 </header>
 
 <style>
@@ -287,7 +287,9 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
 .rv-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .rv-avg{font:700 40px/1 'Amiri',serif;color:var(--wine)}
 .rv-list{display:grid;gap:14px}
-.rv{background:var(--paper);border:1px solid var(--beige);border-radius:var(--r);padding:18px}
+.rv{background:var(--paper);border:1px solid var(--beige);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column}
+.rvtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.rvq{font:700 54px/0.6 Georgia,serif;color:var(--wine);height:28px;overflow:visible;transform:scaleX(-1)}.rv .stars{font-size:22px;color:#F2C14E;letter-spacing:2px}
+.rv .rvc{margin:6px 0 18px;font-size:16px;flex:1}.rvwho{display:flex;align-items:center;gap:12px}.rvav{width:46px;height:46px;border-radius:50%;background:var(--beige);color:var(--wine);display:grid;place-items:center;font:700 19px/1 inherit;flex:none}.rvwho b{display:block;font-size:16px}.rvmeta{display:block;font-size:13px;color:var(--muted)}
 .rv p{margin-top:6px}.rv .rvimg{margin:-6px -6px 10px;border-radius:8px;overflow:hidden;background:var(--wall);aspect-ratio:4/3}.rv .rvimg img{width:100%;height:100%;object-fit:cover;display:block}
 .rvph{display:flex;gap:10px;align-items:center}.rvph .addimg{position:relative}.rvph .thumb{width:84px;height:84px}.rv .who{font-size:13px;color:var(--muted);margin-top:8px}
 .form{display:grid;gap:12px;background:var(--paper);border:1px solid var(--beige);border-radius:14px;padding:18px;margin-top:18px;position:relative}
@@ -301,7 +303,7 @@ html[lang=en] h1{letter-spacing:-.01em}html[lang=en] .intro .text{font-size:clam
 </style>
 <section class="sec" id="reviews">
   <div class="wrap">
-    <div class="sec-head"><h2>قالوا عن SONDER</h2><p class="sub">نقرأ كل تعليق باهتمام، لأن آراءكم هي التي تشكّل Sonder.</p></div>
+    <div class="sec-head"><h2>آراء العملاء</h2><p class="sub">نقرأ كل تعليق باهتمام، لأن آراءكم هي التي تشكّل Sonder.</p></div>
     <div class="rv-top" id="rvTop"></div>
     <div class="rv-list" id="rvList"></div>
     <button class="btn btn-line" id="rvOpen" style="margin-top:18px" aria-expanded="false" aria-controls="rvForm"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>رأيك يهمنا، شاركنا تجربتك</button>
@@ -410,7 +412,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
   <div class="wrap">
     <div class="cols">
       <div><div class="w">Sonder</div><p class="sub">لكل إنسانٍ عالمٌ كامل، مليءٌ بحكاياتٍ وأفكارٍ ومشاعر قد لا يعرفها عنه أحد. وفي Sonder، نمنحه مساحةً ليظهر.</p><p class="sub loc"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-4px"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span>المنطقة الشرقية – الدمام والخبر، والأحساء حسب الطلب</span></p></div>
-      <div><a href="#about">عن SONDER</a><a href="#workshops">الورش</a><a href="#schedule">جدول الشهر</a><a href="#reviews">قالوا عن SONDER</a><a href="#feedback">اقتراحات وشكاوى</a><a href="#terms" data-pol="terms">الشروط والأحكام</a><a href="#privacy" data-pol="privacy">سياسة الخصوصية</a></div>
+      <div><a href="#about">عن SONDER</a><a href="#workshops">الورش</a><a href="#schedule">جدول الشهر</a><a href="#reviews">آراء العملاء</a><a href="#feedback">اقتراحات وشكاوى</a><a href="#terms" data-pol="terms">الشروط والأحكام</a><a href="#privacy" data-pol="privacy">سياسة الخصوصية</a></div>
       <div><h4 class="fh">تواصل</h4><div id="flinks"></div><h4 class="fh" style="margin-top:16px">طرق الدفع</h4><div class="pay fpay" id="fpay" aria-label="طرق الدفع"></div></div>
     </div>
     <div class="bottom"><span>© <span id="yr"></span> SONDER · <a id="flLink2" href="#" target="_blank" rel="noopener" class="flcopy"><img class="fllogo sm" id="flLogo2" alt="منصة العمل الحر" hidden> وثيقة عمل حر <span class="fl" id="flNo2"></span></a></span></div>
@@ -693,7 +695,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
 
   /* ---------- language ---------- */
   const EN = {
-    'الورش': 'Workshops', 'جدول الشهر': 'This month', 'قالوا عن SONDER': 'Reviews', 'اقتراحات وشكاوى': 'Feedback', 'تواصل': 'Contact', 'اقتراحات وشكاوى': 'Suggestions & complaints', 'تصفّح الورش': 'Browse workshops', 'اقرأ المزيد': 'Read more', 'إخفاء': 'Show less',
+    'الورش': 'Workshops', 'جدول الشهر': 'This month', 'آراء العملاء': 'Reviews', 'اقتراحات وشكاوى': 'Feedback', 'تواصل': 'Contact', 'اقتراحات وشكاوى': 'Suggestions & complaints', 'تصفّح الورش': 'Browse workshops', 'اقرأ المزيد': 'Read more', 'إخفاء': 'Show less',
     'البحث عن ورشة': 'Search for a workshop', 'البحث عن ورشة…': 'Search workshops…', 'لا توجد ورشة مطابقة': 'No matching workshop',
     'يُرجى تجربة كلمة أخرى، أو التواصل معنا عبر الواتساب.': 'Try another word, or ask us directly on WhatsApp.', 'عرض كل الورش': 'Show all workshops',
     'جدول ورش الشهر': "This month's workshops", 'اضغطي على أي يوم عليه نقطة لتشوفي ورشه.': 'Tap any day with a dot to see its workshops.',
@@ -798,7 +800,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     /* 2026-12-30 */
     'SONDER | اصنع شيئًا يشبه عالمك': 'SONDER | Make something that feels like your world',
     'الأيام المتاحة عليها نقطة، وبالضغط على اليوم تظهر الورش والأوقات': 'Available days have a dot. Tap a day to see its workshops and times',
-    'قالوا عن SONDER': 'What people say about SONDER',
+    'آراء العملاء': 'Customer reviews',
     'الحجز في 3 خطوات': 'Book in 3 steps',
     'اختيار الموعد': 'Choose a date',
     'من زر «الحجز الآن» في الورش، أو من جدول الحجوزات.': 'Use "Book now" on any workshop, or the monthly schedule.',
@@ -1231,7 +1233,8 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     $('rvTop').innerHTML = r.length ? `<span class="rv-avg">${avg.toFixed(1)}</span><span><span class="stars" style="font-size:22px">${stars(avg)}</span><br><span class="sub" style="font-size:14px">${from}</span></span>` : `<p class="sub">${t('بانتظار أول تقييم 🤍')}</p>`;
     $('rvList').innerHTML = reviews.slice(-9).reverse().map((x) => {
       const w = wsById(x.workshop), mon = x.month ? (() => { const [y, m] = x.month.split('-').map(Number); return `${MONTHS[lang][m - 1]} ${y}`; })() : '';
-      return `<div class="rv">${(x.photos || []).length ? `<div class="rvimgs">${x.photos.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div>` : ''}${x.rating ? `<span class="stars">${stars(x.rating)}</span>` : ''}<p dir="auto">${esc(x.comment)}</p><p class="who"><bdi dir="ltr">${esc(x.name || t('أحد المشاركين'))}</bdi>${w ? ' · ' + esc(L(w, 'name')) : ''}${mon ? ' · ' + esc(mon) : ''}${x.verified ? ` · <span style="color:#2E7D4F;font-weight:600">${t('✓ حجز مؤكد')}</span>` : ''}</p></div>`;
+      const nm = x.name || t('أحد المشاركين'), ini = (Array.from(String(x.name || '').replace(/[•.\s]/g, ''))[0] || '•').toUpperCase();
+      return `<div class="rv"><div class="rvtop"><span class="rvq" aria-hidden="true">❝</span>${x.rating ? `<span class="stars">${stars(x.rating)}</span>` : ''}</div>${(x.photos || []).length ? `<div class="rvimgs">${x.photos.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div>` : ''}<p class="rvc" dir="auto">${esc(x.comment)}</p><div class="rvwho"><span class="rvav" aria-hidden="true">${esc(ini)}</span><span><b><bdi dir="ltr">${esc(nm)}</bdi></b><span class="rvmeta">${w ? esc(L(w, 'name')) : ''}${mon ? (w ? ' · ' : '') + esc(mon) : ''}${x.verified ? ` · <span style="color:#2E7D4F;font-weight:600">${t('✓ حجز مؤكد')}</span>` : ''}</span></span></div></div>`;
     }).join('');
   }
   function drawStars() { const v = (document.querySelector('[name=rv]:checked') || {}).value || '5'; $('rvStars').innerHTML = [5, 4, 3, 2, 1].map((n) => `<input type="radio" name="rv" id="st${n}" value="${n}"${String(n) === v ? ' checked' : ''}><label for="st${n}" aria-label="${isEn() ? `${n} of 5` : `${n} من 5`}">★</label>`).join(''); }
