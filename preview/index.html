@@ -482,7 +482,11 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
       <div class="field" id="fPeople"><label for="bkPeople">عدد الأشخاص</label><select id="bkPeople"></select></div>
       <div class="field" id="fCount" hidden><label for="bkCount">عدد الأشخاص</label><input id="bkCount" type="number" min="1" max="10000" inputmode="numeric"><p class="ahelp" id="bkSixNote" hidden>ملاحظة: نوفر طاولة لـ 6 أشخاص، وللأعداد الأكبر نحتاج وجود طاولات وكراسي في المكان.</p></div>
       <label class="field" id="fIdea" hidden>فكرة الورشة<textarea id="bkIdea" maxlength="800" style="min-height:90px" placeholder="مثل: ورشة شموع، تزيين صناديق، رسم على أكياس قماش…"></textarea></label>
-      <div class="two" id="fWhen" hidden><label class="field">التاريخ المفضل (اختياري)<input id="bkDate" type="date"></label><label class="field">المكان المفضل (اختياري)<input id="bkPlace" maxlength="120" placeholder="منزل، استراحة، مدرسة، مقر عمل…"></label></div>
+      <div class="two" id="fWhen" hidden><label class="field">التاريخ المفضل (اختياري)<input id="bkDate" type="date"></label><label class="field">المكان المفضل (اختياري)<input id="bkPlace" maxlength="120" placeholder="الحي أو اسم المكان"></label></div>
+      <div id="fGroup" hidden>
+        <fieldset class="field rad"><legend>نوع المكان</legend><div class="radrow"><label><input type="radio" name="bkPType" value="منزل"><span>منزل</span></label><label><input type="radio" name="bkPType" value="استراحة"><span>استراحة</span></label><label><input type="radio" name="bkPType" value="مكان عام"><span>مكان عام</span></label></div></fieldset>
+        <fieldset class="field rad"><legend>تكوين المجموعة</legend><div class="radrow"><label><input type="radio" name="bkGroup" value="نساء"><span>نساء</span></label><label><input type="radio" name="bkGroup" value="نساء ورجال"><span>نساء ورجال</span></label><label><input type="radio" name="bkGroup" value="أطفال"><span>أطفال</span></label></div><p class="ahelp">لا تُقبل مجموعات الرجال فقط في المنازل والاستراحات.</p></fieldset>
+      </div>
       <label class="field" id="fOcc" hidden>المناسبة أو الجهة (اختياري)<input id="bkOcc" maxlength="120" placeholder="عيد ميلاد، شركة، مدرسة…"></label>
       <div class="field" id="fRegion"><label for="bkRegion">المنطقة</label><select id="bkRegion"><option value="">— الرجاء الاختيار —</option><option value="الدمام">الدمام</option><option value="الخبر">الخبر</option><option value="الظهران">الظهران</option><option value="القطيف">القطيف</option><option value="الأحساء">الأحساء</option><option value="الجبيل">الجبيل</option><option value="أخرى">أخرى</option></select><p class="ahelp" id="bkAhsa" hidden></p></div>
       <div class="rules" id="bkRules" hidden></div>
@@ -623,6 +627,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
 .thumb .mk{inset-inline-end:auto;inset-inline-start:3px;font-size:12px}
 .addimg{width:84px;height:84px;border-radius:10px;border:1.5px dashed var(--wine);display:grid;place-items:center;color:var(--wine);font-weight:700;cursor:pointer;text-align:center;font-size:13px;padding:4px}
 .addimg input{position:absolute;width:1px;height:1px;opacity:0}
+fieldset.rad{border:0;padding:0;margin:0 0 12px;min-width:0}fieldset.rad legend{padding:0;margin-bottom:6px;font-weight:600;font-size:14px}.radrow{display:flex;flex-wrap:wrap;gap:8px}.radrow label{position:relative}.radrow input{position:absolute;opacity:0;width:1px;height:1px}.radrow span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--beige);font-weight:600;font-size:14px;cursor:pointer;background:var(--cream)}.radrow input:checked+span{background:var(--wine);border-color:var(--wine);color:var(--cream)}.radrow input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}
 .hero .slogan{font-family:'Amiri',serif;font-weight:700;color:var(--wine);font-size:clamp(26px,6.4vw,40px);line-height:1.35;margin:4px 0 14px}html[lang=en] .hero .slogan{font-family:'Cormorant Garamond',serif;font-style:italic}
 .wsnew summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--wine);list-style:none;min-height:44px;display:flex;align-items:center}.wsnew summary::-webkit-details-marker{display:none}.wsnew[open] summary{margin-bottom:8px}
 .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--wine)}
@@ -796,7 +801,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     'يُرجى كتابة فكرة الورشة.': 'Please describe the workshop idea.', 'هذه الورشة غير متاحة في الأحساء.': 'This workshop is not available in Al-Ahsa.', 'يُرجى التأكد من عدد الأشخاص.': 'Please check the number of people.', 'يُرجى اختيار الورشة.': 'Please choose a workshop.',
     'يُرجى إدخال الاسم.': 'Please enter the name.', 'يُرجى الموافقة على السياسة لإكمال الحجز.': 'Please agree to the policy to continue.', 'يُرجى إدخال اسم المُهدى إليه.': 'Please enter the recipient\'s name.', 'يُرجى إدخال جوال المُهدى إليه، مثل 05xxxxxxxx': 'Please enter the recipient\'s mobile, like 05xxxxxxxx',
     'تم الحجز 🤍': 'Your booking is confirmed 🤍', 'تم التسجيل 🤍': 'You are on the list 🤍', 'سنُبلغك فور توفر الورشة.': 'We will tell you as soon as it is available.', 'شكرًا لكم 🤍': 'We received your request 🤍',
-    'الآيبان': 'IBAN', 'اسم صاحب الحساب': 'Account holder', 'الرقم (يُكتب في ملاحظة التحويل)': 'Reference (write it in the transfer note)', '✓ تم النسخ': '✓ Copied', 'عِش ولا تتعايش': 'Live, don’t just exist.', 'تحويل بنكي': 'Bank transfer',
+    'الآيبان': 'IBAN', 'اسم صاحب الحساب': 'Account holder', 'الرقم (يُكتب في ملاحظة التحويل)': 'Reference (write it in the transfer note)', '✓ تم النسخ': '✓ Copied', 'عِش ولا تتعايش': 'Live, don’t just exist.', 'نوع المكان': 'Type of place', 'منزل': 'Home', 'استراحة': 'Rest house', 'مكان عام': 'Public place', 'تكوين المجموعة': 'Who is in the group', 'نساء': 'Women', 'نساء ورجال': 'Women and men', 'أطفال': 'Children', 'لا تُقبل مجموعات الرجال فقط في المنازل والاستراحات.': 'Men-only groups are not accepted at homes or rest houses.', 'يُرجى اختيار نوع المكان.': 'Please choose the type of place.', 'يُرجى اختيار تكوين المجموعة.': 'Please choose who is in the group.', 'الحي أو اسم المكان': 'Neighbourhood or place name', 'الورشة الخاصة طلب يتأكد بعد موافقة Sonder والاتفاق على التفاصيل والسعر. لا يُسترد المبلغ بعد التأكيد، ولا يُسترد إذا لم تتوفر شروط المكان أو اختلف تكوين المجموعة عند الوصول.': 'A private workshop is a request, confirmed once Sonder agrees and the details and price are set. The amount is not refundable after confirmation, including if the place requirements are not met or the group differs on arrival.', 'يُرجى اختيار نوع المكان وتكوين المجموعة.': 'Please choose the type of place and who is in the group.', 'يُرجى الموافقة على السياسة لإكمال الطلب.': 'Please accept the policy to send your request.', 'تحويل بنكي': 'Bank transfer',
     'كود الهدية': 'Gift code', 'صالحة حتى': 'Valid until', 'تم حجز هذه الهدية': 'This gift has been booked', 'جاري التحميل…': 'Loading…', 'لم نجد هذه الهدية، يُرجى التحقق من الرابط أو التواصل معنا عبر الواتساب.': 'We could not find this gift. Check the link or message us on WhatsApp.',
     'تأكيد الموعد الجديد': 'Confirm the new date', 'لا توجد مواعيد متاحة خلال المدة المسموحة، يُرجى التواصل معنا عبر الواتساب.': 'No dates are available within the allowed period. Message us on WhatsApp.', 'تأجيل الموعد': 'Postpone my booking', 'تقييم التجربة': 'Review your experience',
     'تم تأجيل موعدك ✓ تجد التفاصيل في بريدك الإلكتروني.': 'Your booking was moved, and the confirmation is in your email.', 'التأجيل متاح قبل الموعد بـ 48 ساعة على الأقل.': 'Postponing is available at least 48 hours before.', 'يجب أن يكون الموعد الجديد خلال 30 يومًا.': 'The new date must be within 30 days.', 'هذا الوقت ممتلئ، يُرجى اختيار وقت آخر.': 'This time is now full. Please choose another.',
@@ -1317,14 +1322,14 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     const w = wsById($('bkWs').value);
     show('fWs', m !== 'custom'); show('fLamp', m === 'table' && w && w.id === 'lamp');
     show('fDay', m === 'table'); show('fTime', m === 'table'); show('fPeople', m === 'table' || m === 'gift');
-    show('fCount', m === 'private' || m === 'custom'); show('fIdea', m === 'custom'); show('fWhen', m === 'private' || m === 'custom'); show('fOcc', m === 'private' || m === 'custom');
+    show('fCount', m === 'private' || m === 'custom'); show('fIdea', m === 'custom'); show('fWhen', m === 'private' || m === 'custom'); show('fOcc', m === 'private' || m === 'custom'); show('fGroup', m === 'private' || m === 'custom');
     show('fRegion', m !== 'gift'); show('fGift', m === 'gift'); show('fNotes', m === 'table'); show('fCode', m === 'table' && !!D.api);
     show('bkRules', m === 'private'); if (m === 'private') $('bkRules').innerHTML = rulesHTML(isAhsa());
     $('bkAhsa').hidden = !(isAhsa() && (m === 'private' || m === 'custom')); $('bkAhsa').textContent = L(D, 'ahsaShort');
     $('lName').textContent = t(m === 'gift' ? 'اسم المُهدي' : 'الاسم'); $('lPhone').textContent = t(m === 'gift' ? 'جوال المُهدي' : 'رقم الجوال');
     $('lEmail').textContent = t(m === 'gift' ? 'البريد الإلكتروني (يصل عليه تأكيد الهدية)' : m === 'waitlist' ? 'البريد الإلكتروني (اختياري)' : m === 'table' ? 'البريد الإلكتروني (يصل عليه تأكيد الحجز)' : 'الإيميل');
     const n = +$('bkCount').value || 0; $('bkSixNote').hidden = !(n > 6);
-    const pol = m === 'table' || m === 'gift'; $('bkPolicy').hidden = !pol; $('bkPolicyText').textContent = m === 'gift' ? t('الهدية غير مستردة، وصالحة شهرين من تاريخ الشراء، ولا يُسترد مبلغها إذا رفضها المُهدى إليه. وبعد حجز موعدها تنطبق عليها سياسة التأجيل.') : L(D, 'policy');
+    const pol = m === 'table' || m === 'gift' || m === 'private' || m === 'custom'; $('bkPolicy').hidden = !pol; $('bkPolicyText').textContent = (m === 'private' || m === 'custom') ? t('الورشة الخاصة طلب يتأكد بعد موافقة Sonder والاتفاق على التفاصيل والسعر. لا يُسترد المبلغ بعد التأكيد، ولا يُسترد إذا لم تتوفر شروط المكان أو اختلف تكوين المجموعة عند الوصول.') : m === 'gift' ? t('الهدية غير مستردة، وصالحة شهرين من تاريخ الشراء، ولا يُسترد مبلغها إذا رفضها المُهدى إليه. وبعد حجز موعدها تنطبق عليها سياسة التأجيل.') : L(D, 'policy');
     if (m === 'table') fillTable(w); else if (m === 'gift') fillPeople(6);
     drawTotal(w);
   }
@@ -1364,7 +1369,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     if (opts.date) { if (bkMode === 'table') { $('bkDay').innerHTML = `<option value="${esc(opts.date)}"></option>`; $('bkDay').value = opts.date; } else $('bkDate').value = opts.date; }
     $('bkForm').hidden = false; $('bkDone').hidden = true; $('bkPay').hidden = true; $('bkMsg').textContent = ''; $('bkMsg').dataset.ar = '';
     codeInfo = null; $('bkCode').value = giftInfo ? giftInfo.code : ''; $('bkCodeMsg').textContent = giftInfo ? t('تم تطبيق كود الهدية 🎁') : ''; $('bkCodeMsg').className = 'msg' + (giftInfo ? ' ok' : '');
-    $('bkAgree').checked = false; document.querySelectorAll('[name=bkLamp]').forEach((r) => { r.checked = false; });
+    $('bkAgree').checked = false; document.querySelectorAll('[name=bkPType],[name=bkGroup]').forEach((r) => { r.checked = false; }); document.querySelectorAll('[name=bkLamp]').forEach((r) => { r.checked = false; });
     bkFill();
     if (me) { if (!$('bkName').value) $('bkName').value = me.name || ''; if (!$('bkPhone').value) $('bkPhone').value = me.phone || ''; if (!$('bkEmail').value) $('bkEmail').value = me.email || ''; }
     bkLast = document.activeElement; bk.hidden = false; document.body.style.overflow = 'hidden'; $('bkClose').focus();
@@ -1391,6 +1396,7 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     $('bkOk').focus();
   }
   const ERR = {
+    group: 'يُرجى اختيار نوع المكان وتكوين المجموعة.', agree: 'يُرجى الموافقة على السياسة لإكمال الطلب.',
     phone: 'يُرجى إدخال رقم جوال سعودي صحيح، مثل 05xxxxxxxx', email: 'يُرجى إدخال بريد إلكتروني صحيح.', name: 'يُرجى إدخال الاسم.', region: 'يُرجى اختيار المنطقة.', lamp: 'يُرجى اختيار نوع الأبجورة.',
     time: 'يُرجى اختيار وقت البداية.', closed: 'أُغلق الحجز في هذا الوقت، يُرجى اختيار وقت آخر.', locked: 'هذا اليوم محجوز بالكامل، يُرجى اختيار يوم آخر.', profit: 'لم يعد هذا اليوم يستقبل حجوزات فردية، يُرجى اختيار يوم آخر.',
     gift: 'كود الهدية غير صالح.', giftused: 'كود الهدية مستخدم من قبل.', giftexpired: 'انتهت صلاحية كود الهدية.', giftws: 'كود الهدية لورشة أخرى.', giftpeople: 'يجب أن يطابق عدد الأشخاص عدد الهدية.',
@@ -1404,7 +1410,8 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     const emailOk = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email);
     if (!emailOk && (mode !== 'waitlist' || email)) { say(m, 'err', ERR.email); $('bkEmail').focus(); return; }
     if (!region && mode !== 'gift' && mode !== 'waitlist') { say(m, 'err', ERR.region); $('bkRegion').focus(); return; }
-    if (!$('bkPolicy').hidden && !$('bkAgree').checked) { say(m, 'err', 'يُرجى الموافقة على السياسة لإكمال الحجز.'); $('bkAgree').focus(); return; }
+    if ((mode === 'private' || mode === 'custom') && (!document.querySelector('[name=bkPType]:checked') || !document.querySelector('[name=bkGroup]:checked'))) { say(m, 'err', ERR.group); return; }
+    if (!$('bkPolicy').hidden && !$('bkAgree').checked) { say(m, 'err', (mode === 'private' || mode === 'custom') ? ERR.agree : 'يُرجى الموافقة على السياسة لإكمال الحجز.'); $('bkAgree').focus(); return; }
     let data;
     if (mode === 'table') {
       const lamp = (document.querySelector('[name=bkLamp]:checked') || {}).value || '';
@@ -1415,7 +1422,10 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
       const people = +$('bkCount').value || 0; if (people < 1) { say(m, 'err', ERR.people); $('bkCount').focus(); return; }
       if (mode === 'custom' && !$('bkIdea').value.trim()) { say(m, 'err', ERR.idea); $('bkIdea').focus(); return; }
       if (mode === 'private' && isAhsa() && w && people < Number(w.minAhsa)) { say(m, 'err', isEn() ? `Al-Ahsa workshops start from ${w.minAhsa} people.` : `ورش الأحساء تبدأ من ${w.minAhsa} مشاركين.`); return; }
-      data = { type: 'request', kind: mode, workshop: w ? w.id : '', idea: $('bkIdea').value.trim(), people, date: $('bkDate').value, place: $('bkPlace').value.trim(), occasion: $('bkOcc').value.trim(), region, name, phone, email };
+      const placeType = (document.querySelector('[name=bkPType]:checked') || {}).value || '', group = (document.querySelector('[name=bkGroup]:checked') || {}).value || '';
+      if (!placeType) { say(m, 'err', 'يُرجى اختيار نوع المكان.'); return; }
+      if (!group) { say(m, 'err', 'يُرجى اختيار تكوين المجموعة.'); return; }
+      data = { type: 'request', kind: mode, workshop: w ? w.id : '', idea: $('bkIdea').value.trim(), people, date: $('bkDate').value, place: $('bkPlace').value.trim(), occasion: $('bkOcc').value.trim(), region, name, phone, email, placeType, group, agree: true, termsVersion: (D.policies || {}).updated || '' };
     } else if (mode === 'gift') {
       const toName = $('gToName').value.trim(), toPhone = $('gToPhone').value.trim();
       if (!toName) { say(m, 'err', 'يُرجى إدخال اسم المُهدى إليه.'); $('gToName').focus(); return; }

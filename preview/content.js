@@ -72,7 +72,26 @@ window.SONDER = {
         'الحد الأدنى في الدمام والخبر: 4 أشخاص للأبجورات والجوخ والإطارات، و5 أشخاص للفسيفساء والزهور.',
         'في الأحساء: الأبجورات والجوخ والإطارات فقط، بحد أدنى 7 أشخاص.',
         'إذا كان العدد أقل من الحد الأدنى، يُحتسب سعر الحد الأدنى.',
-        'نوفّر طاولة لـ 6 أشخاص، وتحتاج الأعداد الأكبر إلى توفّر طاولات وكراسٍ في المكان.'
+        'نوفّر طاولة لـ 6 أشخاص، وتحتاج الأعداد الأكبر إلى توفّر طاولات وكراسٍ في المكان.',
+        'لا تُقبل طلبات الورش الخاصة في المنازل والاستراحات للمجموعات المكوّنة من رجال فقط، ويُشترط أن تضم المجموعة نساءً.'
+      ] },
+      { h: 'الورش في المنازل والاستراحات', p: [
+        'تُقام الورشة في المكان الذي يحدده العميل، ويُرسل العنوان كاملًا مع رابط الموقع على الخريطة عند تقديم الطلب.',
+        'يُشترط حضور إحدى السيدات من أصحاب المكان أو من المجموعة طوال مدة الورشة.',
+        'يُرجى توفير مساحة مناسبة وإضاءة كافية، وطاولات وكراسٍ إذا زاد العدد على 6 أشخاص.',
+        'يصل فريق Sonder قبل الموعد بـ 30 دقيقة للتجهيز، وتبدأ الورشة وتنتهي في الوقت المتفق عليه.',
+        'يكون الأطفال تحت إشراف ذويهم طوال الورشة.',
+        'يُرجى إبعاد القطع الثمينة عن منطقة العمل، ولا تتحمل Sonder مسؤولية أي أضرار ناتجة عن عدم الالتزام بذلك.',
+        'يحق لـ Sonder الاعتذار عن إقامة الورشة إذا لم تتوفر هذه الشروط عند الوصول، ولا يُسترد المبلغ في هذه الحالة.'
+      ] },
+      { h: 'الاحترام والسلامة', p: [
+        'تلتزم Sonder ببيئة آمنة ومحترمة، ولا تتسامح مع أي سلوك غير لائق أو تحرّش بأي شكل، سواء كان لفظيًا أو جسديًا أو كتابيًا أو إلكترونيًا.',
+        'يحق لـ Sonder إيقاف الورشة ومغادرة المكان فورًا عند حدوث أي سلوك غير لائق أو أي موقف يهدد سلامة الفريق أو المشاركين، ولا يُسترد المبلغ في هذه الحالة.',
+        'يُشترط أن تطابق المجموعة الحاضرة ما ورد في الطلب من حيث العدد والتكوين، ويحق لـ Sonder الاعتذار عن إقامة الورشة عند الوصول إذا اختلفت، دون استرداد المبلغ.',
+        'يُمنع تصوير المدرّبة أو فريق Sonder، أو نشر أي صور أو مقاطع لهم، دون موافقتهم.',
+        'يُمنع أي نشاط مخالف للأنظمة أثناء الورشة، ويحق لـ Sonder إنهاء الورشة فورًا عند حدوثه.',
+        'يحق لـ Sonder رفض أي طلبات مستقبلية من الأشخاص أو الجهات التي خالفت هذه الشروط.',
+        'تحتفظ Sonder ببيانات الطلب (الاسم ورقم الجوال والعنوان)، ويحق لها إبلاغ الجهات المختصة عند الحاجة.'
       ] },
       { h: 'التأجيل والإلغاء', p: [
         'لا يُسترد المبلغ بعد تأكيد الحجز.',
@@ -153,7 +172,26 @@ window.SONDER = {
         'The minimum in Dammam and Khobar: 4 people for lampshades, felt and frames, and 5 people for mosaic and flowers.',
         'In Al-Ahsa: lampshades, felt and frames only, with a minimum of 7 people.',
         'If the group is smaller than the minimum, the minimum price applies.',
-        'We provide a table for 6; larger groups need tables and chairs at the venue.'
+        'We provide a table for 6; larger groups need tables and chairs at the venue.',
+        'Private workshops at homes and rest houses are not accepted for men-only groups; the group must include women.'
+      ] },
+      { h: 'Workshops at homes and rest houses', p: [
+        'The workshop takes place at the location the customer chooses; the full address and a map link are sent with the request.',
+        'A woman from the hosts or the group must be present for the whole workshop.',
+        'Please provide a suitable space with enough light, and tables and chairs for groups larger than 6.',
+        'The Sonder team arrives 30 minutes early to set up, and the workshop starts and ends at the agreed time.',
+        'Children stay under their parents’ supervision throughout the workshop.',
+        'Please keep valuable items away from the work area; Sonder is not responsible for damage resulting from not doing so.',
+        'Sonder may decline to hold the workshop if these requirements are not met on arrival, and the amount is not refunded in that case.'
+      ] },
+      { h: 'Respect and safety', p: [
+        'Sonder is committed to a safe and respectful environment and does not tolerate inappropriate behaviour or harassment of any kind, whether verbal, physical, written or online.',
+        'Sonder may stop the workshop and leave immediately if any inappropriate behaviour occurs or the safety of the team or participants is at risk; the amount is not refunded in that case.',
+        'The group present must match the request in number and makeup; Sonder may decline to hold the workshop on arrival if it does not, without a refund.',
+        'Photographing the instructor or the Sonder team, or publishing photos or videos of them, is not allowed without their consent.',
+        'Any activity that breaks the law is not allowed during the workshop, and Sonder may end the workshop immediately if it occurs.',
+        'Sonder may refuse future requests from people or organisations that broke these terms.',
+        'Sonder keeps the request details (name, phone number and address) and may report to the competent authorities when needed.'
       ] },
       { h: 'Postponement and cancellation', p: [
         'The amount is not refunded after the booking is confirmed.',
